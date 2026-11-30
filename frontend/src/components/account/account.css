@@ -1,7 +1,7 @@
 /* Ported from design/Celestara Account.html (Profile and Journal). Everything is scoped under
  * .cx .ac and its classes are prefixed ac-, so none of it reaches the rest of the app. The header,
  * tokens, tags and reduced-motion rule come from chart.css. */
-.cx .ac{--bad:#ff9d8a;--cool:#c9d4e6;position:relative;z-index:1;max-width:1240px;margin:0 auto;padding-block:56px 80px}
+.cx .ac{--bad:#ff9d8a;--cool:#c9d4e6;position:relative;z-index:1;max-width:var(--page);margin:0 auto;padding-block:56px 80px}
 .cx .ac button{background:none;border:0;cursor:pointer;text-align:inherit;font:inherit;color:inherit}
 .cx .ac input,.cx .ac select,.cx .ac textarea{font:inherit;color:inherit}
 .cx .ac a{color:inherit;text-decoration:none}

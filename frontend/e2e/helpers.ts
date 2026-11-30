@@ -86,3 +86,9 @@ export async function register(page: Page): Promise<string> {
   await expect(page.getByRole("heading", { name: "Guide memory" })).toBeVisible({ timeout: 15_000 });
   return email;
 }
+
+/** Opens the Guide on Home (the section shows the Reading first). */
+export async function openGuide(page: Page) {
+  await page.goto("/guide");
+  await page.getByRole("tab", { name: /Ask the AI Guide/ }).click();
+}

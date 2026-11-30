@@ -3,7 +3,7 @@
 
 import { expect, test } from "@playwright/test";
 
-import { calculate, fillBirth, formWith, register } from "./helpers";
+import { calculate, fillBirth, formWith, openGuide, register } from "./helpers";
 
 test("1. a new visitor goes from the home page to a chart, with no account", async ({
   page,
@@ -106,7 +106,7 @@ test("5. Transit reading: the current sky, then a reading of it", async ({ page 
 test("6. An AI question is answered, and a provider failure is handled kindly", async ({
   page,
 }) => {
-  await page.goto("/guide");
+  await openGuide(page);
   const guide = formWith(page, "Ask");
   await fillBirth(guide);
   // The birth data is typed once; the form keeps it for every later question.
@@ -212,7 +212,7 @@ test("10. Birth data is kept after a result, so the next question or system need
   await expect(page.getByRole("heading", { name: "Western natal chart" })).toBeVisible();
 
   // The Guide keeps the birth data but clears an answered question.
-  await page.goto("/guide");
+  await openGuide(page);
   const guide = formWith(page, "Ask");
   await fillBirth(guide);
   await guide.getByLabel("Your question").fill("What does my Moon say?");

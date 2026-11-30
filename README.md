@@ -363,12 +363,19 @@ page:
   now, and questions built from those facts) and three doors: the birth chart; a reading (choose a
   period and focus); and the Guide (type a question and choose an explanation level). The doors only
   choose: they take you to the reading or Guide form further down the page, filled in, and nothing is
-  sent until you press that form's own button. Those forms keep their existing look until they are
-  redesigned. The scene's painted layers are pre-rendered images (`design/prepare_home.mjs`) that
+  sent until you press that form's own button. The scene's painted layers are pre-rendered images (`design/prepare_home.mjs`) that
   fade to nothing at every edge, so the scene melts into the page's sky instead of sitting on it as a
   rectangle; the planets and controls are never faded. With reduced motion the pointer drift and the
   turning galaxy stop.
-- **Readings and the AI Guide** (the forms below the Home hub): readings (today, this week, this month
+- **Readings and the AI Guide** ("Your reading and the Guide", below the Home hub; redesigned from
+  `design/Celestara Reading and Guide.html`): a choice between a Reading and the AI Guide (tabs,
+  arrow keys work), and one shared set of birth details beside them, typed once and used by
+  both. They are one form and only the chosen panel's fields are sent. The birth details are
+  checked before anything is sent, with the message at the field; they come from your saved
+  profile when you have one ("Clear" and "Use saved profile" move between that and empty
+  fields) and stay in the form after an answer. The three tarot-style cards, crescent, orbits,
+  constellations and nebula are drawn from code (`lib/readingArt.ts`, `lib/nebula.ts`), hidden
+  from assistive technology, and still with reduced motion. Readings (today, this week, this month
   or your birth chart, optionally focused on career, love, relationships or growth) and the AI
   Guide. Both have an Explanation choice (beginner or technical, or your saved
   default) and a collapsed "How this was built" panel showing the calculated

@@ -4,7 +4,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-import { fillBirth, formWith, register, uniqueEmail } from "./helpers";
+import { fillBirth, formWith, openGuide, register, uniqueEmail } from "./helpers";
 
 const PASSWORD = "a-long-enough-password";
 
@@ -284,7 +284,7 @@ test.describe("the signed-in Profile", () => {
 
   test("a saved conversation can be read, then deleted", async ({ page }) => {
     await register(page);
-    await page.goto("/guide");
+    await openGuide(page);
     const guide = formWith(page, "Ask");
     await fillBirth(guide);
     await guide.getByLabel("Your question").fill("What does my Moon say about my temperament?");
@@ -342,7 +342,7 @@ test.describe("the signed-in Profile", () => {
 
   test("Delete all conversations is also two presses", async ({ page }) => {
     await register(page);
-    await page.goto("/guide");
+    await openGuide(page);
     const guide = formWith(page, "Ask");
     await fillBirth(guide);
     await guide.getByLabel("Your question").fill("What does my Moon say?");
