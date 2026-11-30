@@ -1,0 +1,390 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Celestara Reading and Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* The "Your reading and the Guide" section of Home. One choice (Reading or Guide), one shared set of birth details, one calm form. Same tokens as Home. */
+:root{
+  --void:#03040b;--ink:#f1ede4;--ink2:#a9adc2;--ink3:#7d8299;
+  --gold:#f2c55c;--gold-soft:rgba(242,197,92,.14);--cool:#c9d4e6;
+  --line:rgba(255,255,255,.14);--field:rgba(255,255,255,.045);--bad:#ff9d8a;
+  --serif:"Instrument Serif","Times New Roman",serif;
+  --sans:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--void)}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;text-align:inherit}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;font-size:11px}
+.tag{display:inline-block;font:400 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;border:1px dashed var(--ink3);color:var(--ink2);padding:2px 7px;border-radius:2px}
+[hidden]{display:none!important}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:14px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:rgba(3,4,11,.72);border-bottom:1px solid var(--line)}
+.top>div{max-width:1240px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-size:26px;color:var(--gold)}
+.links{display:flex;gap:4px;align-items:center}
+.links a{padding:8px 14px;border-radius:8px;font-size:14px;color:var(--ink2);min-height:40px;display:flex;align-items:center}
+.links a:hover{color:var(--ink)}
+.links a[aria-current]{background:var(--gold-soft);color:var(--gold)}
+.login{border:1px solid var(--line);padding:9px 16px;border-radius:8px;font-size:14px;min-height:40px;display:flex;align-items:center}
+.login:hover{border-color:var(--gold)}
+
+main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding-block:64px 80px}
+.eyebrow{color:var(--gold);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,5.4vw,72px);line-height:1;letter-spacing:-.02em;margin:14px 0 14px;text-wrap:balance}
+.lede{color:var(--ink2);font-size:17px;max-width:62ch;text-wrap:pretty}
+
+/* the two ways to ask */
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:34px}
+.mode{display:flex;gap:18px;align-items:center;padding:16px 20px;border:1px solid var(--line);border-radius:14px;min-height:92px;transition:border-color .2s,background .2s}
+.mode:hover{border-color:rgba(255,255,255,.3)}
+.arch{flex:none;position:relative;width:60px;height:76px;border-radius:30px 30px 4px 4px;overflow:hidden;display:grid;place-items:center;border:1px solid rgba(242,197,92,.4);background:radial-gradient(60% 45% at 50% 100%,rgba(242,160,70,.28),transparent 70%),linear-gradient(180deg,#050a1c,#0b1630);transition:border-color .25s}
+.arch:before{content:"";position:absolute;left:12px;top:14px;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:30px 8px 0 #fff,22px 52px 0 rgba(255,255,255,.7),8px 40px 0 rgba(255,255,255,.6),40px 30px 0 rgba(255,226,170,.8)}
+.arch svg{position:relative;width:42px;height:42px;color:var(--ink2);transition:color .25s}
+.mode[aria-selected=true] .arch{border-color:var(--gold)}
+.neb{position:absolute;left:50%;top:-64px;width:100vw;height:720px;transform:translateX(-50%);pointer-events:none;z-index:-1;-webkit-mask-image:linear-gradient(180deg,#000 50%,transparent 100%);mask-image:linear-gradient(180deg,#000 50%,transparent 100%)}
+.neb canvas{display:block;width:100%;height:100%}
+.cons{position:absolute;left:0;top:-40px;width:100%;height:560px;pointer-events:none;z-index:-1}
+.heroart{position:absolute;right:-10px;top:-30px;width:560px;height:410px;pointer-events:none}
+.heroart .glow{position:absolute;left:80px;top:40px;width:420px;height:320px;background:radial-gradient(closest-side,rgba(242,197,92,.24),rgba(242,160,70,.08) 55%,transparent);filter:blur(8px)}
+.heroart .orbt{position:absolute;left:30px;top:70px;width:500px;height:280px;overflow:visible;animation:spin 120s linear infinite}
+.heroart .crs{position:absolute;left:-14px;top:6px;width:118px;height:118px;filter:drop-shadow(0 0 14px rgba(242,197,92,.6));animation:bob 9s ease-in-out infinite}
+.heroart .tc{position:absolute;width:168px;height:268px;rotate:var(--r);transform-origin:50% 120%;filter:drop-shadow(0 16px 22px rgba(0,0,0,.65)) drop-shadow(0 0 16px rgba(242,197,92,.2));animation:bob 7s ease-in-out infinite;transition:scale .4s;pointer-events:auto}
+.heroart .tc:hover{scale:1.05;z-index:3}
+.heroart .tc svg{display:block;width:100%;height:100%}
+.heroart .spk{position:absolute;color:#f6e7bd;animation:tw 3.8s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -9px}}
+@keyframes tw{50%{opacity:.25;scale:.65}}
+@keyframes spin{to{rotate:360deg}}
+/* Ask the AI Guide: a storybook page. Warm watercolour wash, ink-drawn edges, an ornate gold frame, a glowing star as the Guide's voice */
+.panel.guide{border-color:rgba(242,197,92,.5);border-radius:20px;box-shadow:0 0 40px rgba(242,197,92,.07)}
+.panel.guide:after{content:"";position:absolute;inset:8px;border:1px solid rgba(242,197,92,.24);border-radius:13px;pointer-events:none;z-index:1}
+.guide>*{position:relative;z-index:1}
+.guide>.crn{position:absolute;width:72px;height:72px;z-index:2;pointer-events:none}
+.guide>.crn.a{left:10px;top:10px}.guide>.crn.b{right:10px;top:10px;transform:scaleX(-1)}.guide>.crn.c{left:10px;bottom:10px;transform:scaleY(-1)}.guide>.crn.d{right:10px;bottom:10px;transform:scale(-1,-1)}
+.guide>.bgem{position:absolute;right:46px;top:30px;width:116px;height:116px;opacity:1;z-index:1;overflow:visible}
+.guide>.bgem svg *{vector-effect:none}
+.guide .gl{transform-origin:50% 50%;animation:pu 4.6s ease-in-out infinite}
+@keyframes pu{50%{opacity:.55;scale:1.12}}
+.guide .sub{max-width:46ch}
+.guide .ink{display:block;width:100%;max-width:420px;height:24px;margin:18px 0 0;color:#f2c55c;opacity:.6}
+.guide .inp input,.guide .inp select,.guide .inp textarea{border-radius:13px 17px 12px 16px/16px 12px 17px 13px}
+.guide .ghost{border-style:dashed;border-radius:10px 14px 9px 13px}
+.guide .ghost:hover{border-style:solid}
+@media (max-width:640px){.guide>.bgem{display:none}}
+.head{position:relative}
+.head h1{max-width:640px}.head .lede{max-width:560px}
+.phases{display:flex;align-items:center;gap:14px;margin-top:34px}
+.phases i{flex:1;height:1px;background:var(--line)}
+.ph{width:14px;height:14px;border-radius:50%;border:1px solid var(--ink2);flex:none}
+.ph.b{background:#f0e2bd;border-color:#f0e2bd}.ph.l{background:linear-gradient(90deg,#f0e2bd 50%,transparent 50%)}.ph.r{background:linear-gradient(270deg,#f0e2bd 50%,transparent 50%)}
+.sp{width:12px;height:12px;color:var(--gold);flex:none}
+.mode b{display:block;font:400 28px/1.05 var(--serif)}
+.mode span{display:block;color:var(--ink2);font-size:14px;margin-top:3px}
+.mode[aria-selected=true]{border-color:var(--gold);background:var(--gold-soft)}
+.mode[aria-selected=true] .arch svg{color:var(--gold)}
+
+.rgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;margin-top:20px;align-items:start}
+.panel,.birth{position:relative;overflow:hidden;padding:28px 30px 30px;border:1px solid var(--line);border-radius:16px;background:rgba(10,12,24,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.bgem{position:absolute;right:-46px;top:-46px;width:250px;height:250px;color:var(--gold);opacity:.08;pointer-events:none}
+.bgem svg{width:100%;height:100%}
+.bgem svg *{vector-effect:non-scaling-stroke}
+.panel h2,.birth h2{font:400 32px/1 var(--serif);color:var(--gold)}
+.sub{color:var(--ink2);font-size:15px;margin:8px 0 0;max-width:58ch;position:relative}
+.grp{margin-top:24px;position:relative}
+.lab{display:block;font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pills label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--ink2);cursor:pointer;transition:all .2s}
+.pills label:hover{border-color:rgba(255,255,255,.32);color:var(--ink)}
+.pills input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.pills label:has(input:checked){background:var(--gold);border-color:var(--gold);color:#1a1405;font-weight:600}
+.pills label:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:3px}
+.help{margin-top:10px;font-size:14px;color:var(--ink2);min-height:21px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.inp input,.inp select,.inp textarea{width:100%;min-height:48px;padding:0 14px;background:var(--field);border:1px solid var(--line);border-radius:10px;font-size:16px;color:var(--ink);transition:border-color .2s,background .2s}
+.inp input::placeholder,.inp textarea::placeholder{color:var(--ink3)}
+.inp input:hover,.inp select:hover,.inp textarea:hover{border-color:rgba(255,255,255,.28)}
+.inp input:focus,.inp select:focus,.inp textarea:focus{outline:0;border-color:var(--gold);background:rgba(242,197,92,.05)}
+.inp [aria-invalid=true]{border-color:var(--bad)}
+.inp select{appearance:none;-webkit-appearance:none;padding-right:38px;background-image:linear-gradient(45deg,transparent 50%,var(--ink2) 50%),linear-gradient(135deg,var(--ink2) 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-size:6px 6px;background-repeat:no-repeat}
+.inp select option{background:#0a0c18;color:var(--ink)}
+.inp textarea{padding:12px 14px;min-height:132px;resize:vertical;line-height:1.6}
+.inp input[type=date],.inp input[type=time]{color-scheme:dark}
+.err{min-height:20px;margin-top:4px;font-size:13px;color:var(--bad)}
+.hint{margin-top:-2px;font-size:13px;color:var(--ink3)}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 28px;border-radius:999px;background:var(--gold);color:#1a1405;font-weight:600;font-size:16px;transition:transform .2s,box-shadow .3s}
+.go:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(242,197,92,.6)}
+.go[disabled]{opacity:.7;transform:none;box-shadow:none;cursor:default}
+.ghost{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--ink2);transition:all .2s;text-align:left}
+.ghost:hover{border-color:var(--gold);color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.foot{margin-top:26px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;position:relative}
+.note{font-size:13px;color:var(--ink3);max-width:58ch}
+.birth{position:sticky;top:92px}
+.birth .grp:first-of-type{margin-top:18px}
+.fill{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.fill .on{font-size:13px;color:var(--gold)}
+.link{min-height:44px;padding:0 4px;font-size:13px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+.link:hover{color:var(--gold)}
+.how{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);list-style:none;display:flex;flex-direction:column;gap:12px}
+.how li{display:flex;gap:14px;align-items:baseline;font-size:15px;color:var(--ink2)}
+.how b{color:var(--gold);font:500 11px var(--mono);letter-spacing:.14em}
+.how span{color:var(--ink)}
+footer{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 0 60px;color:var(--ink3);font-size:13px}
+footer p{max-width:74ch}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;z-index:40;background:var(--ink);color:#0a0b14;padding:12px 18px;border-radius:10px;font-size:14px;pointer-events:none;transition:all .3s;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:960px){
+  .rgrid{grid-template-columns:minmax(0,1fr)}
+  .birth{position:static;order:-1}
+  .links a:not([aria-current]){display:none}
+}
+@media (max-width:640px){
+  .login{display:none}.modes{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr);gap:0}
+  .panel,.birth{padding:22px 18px 24px}main{padding-top:36px}
+}
+@media (max-width:960px){
+  .cons{display:none}
+  .head h1,.head .lede{max-width:none}
+  .heroart{position:relative;right:auto;top:0;left:50%;margin-left:-280px;transform:scale(.62);transform-origin:top center;margin-bottom:-150px}
+  .neb{height:560px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header class="top"><div>
+  <a class="logo" href="https://claude.ai/artifact/BkNEQpiYjmX1d1WQb2kUap" target="_blank" rel="noopener" aria-label="Celestara home"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="16" cy="16" rx="13" ry="5" fill="none" stroke="currentColor" stroke-width="1.2" transform="rotate(-24 16 16)"/><circle cx="16" cy="16" r="4" fill="currentColor"/></svg>Celestara</a>
+  <nav class="links" aria-label="Primary"><a href="https://claude.ai/artifact/BkNEQpiYjmX1d1WQb2kUap" target="_blank" rel="noopener" aria-current="page">Home</a><a href="https://claude.ai/artifact/5Ytc32xW7HPeSCYHD6maci" target="_blank" rel="noopener">Birth Chart</a><a href="https://claude.ai/artifact/2zTeZjANQnTh8CVHGvuy1D#journal" target="_blank" rel="noopener">Journal</a><a href="https://claude.ai/artifact/2zTeZjANQnTh8CVHGvuy1D#profile" target="_blank" rel="noopener">Profile</a></nav>
+  <a class="login" href="https://claude.ai/artifact/2zTeZjANQnTh8CVHGvuy1D" target="_blank" rel="noopener">Log in</a>
+</div></header>
+
+<main>
+  <div class="head">
+  <div class="heroart" id="heroart" aria-hidden="true"></div>
+  <div class="eyebrow mono"><span>Home</span><span class="tag">Section preview</span></div>
+  <h1>Your reading and the Guide</h1>
+  <p class="lede">Choose above, or fill these in here. Your birth details are filled in from your saved profile if you have one. Nothing is sent until you press the button on a form.</p>
+  </div>
+  <div class="phases" aria-hidden="true"><i></i><svg class="sp" viewBox="0 0 12 12"><path d="M6 0l1.2 4.8L12 6 7.2 7.2 6 12 4.8 7.2 0 6l4.8-1.2z" fill="currentColor"/></svg><span class="ph"></span><span class="ph l"></span><span class="ph b"></span><span class="ph r"></span><span class="ph"></span><svg class="sp" viewBox="0 0 12 12"><path d="M6 0l1.2 4.8L12 6 7.2 7.2 6 12 4.8 7.2 0 6l4.8-1.2z" fill="currentColor"/></svg><i></i></div>
+
+  <div class="modes" role="tablist" aria-label="Reading or Guide">
+    <button type="button" class="mode" role="tab" id="tR" aria-selected="true" aria-controls="pR"><span class="arch"><span id="emR"></span></span><span><b>Reading</b><span>Your chart and today&rsquo;s transits, in words.</span></span></button>
+    <button type="button" class="mode" role="tab" id="tG" aria-selected="false" aria-controls="pG" tabindex="-1"><span class="arch"><span id="emG"></span></span><span><b>Ask the AI Guide</b><span>Ask a question about your calculated chart.</span></span></button>
+  </div>
+
+  <div class="rgrid">
+    <div>
+      <form class="panel" id="pR" role="tabpanel" aria-labelledby="tR" novalidate>
+        <div class="bgem" id="bgR" aria-hidden="true"></div>
+        <h2>Reading</h2>
+        <p class="sub">Grounded in your calculated chart and the current transits: recalculated every time, never a static template. Offered for reflection, not prediction.</p>
+        <fieldset class="grp" style="border:0"><legend class="lab">Period</legend>
+          <div class="pills" id="per"><label><input type="radio" name="per" value="today" checked>Today</label><label><input type="radio" name="per" value="week">This week</label><label><input type="radio" name="per" value="month">This month</label><label><input type="radio" name="per" value="birth">Birth chart</label></div>
+          <p class="help" id="perH" aria-live="polite"></p>
+        </fieldset>
+        <div class="grp two">
+          <div class="inp"><label class="lab" for="foc">Focus</label><select id="foc"><option>General</option><option>Career</option><option>Love</option><option>Relationships</option><option>Growth</option></select></div>
+          <div class="inp"><label class="lab" for="ex1">Explanation</label><select id="ex1"><option>My default</option><option>Beginner</option><option>Technical</option></select></div>
+        </div>
+        <div class="foot"><button class="go" type="submit" id="goR">Get my reading</button><span class="note">Uses the birth details on the right.</span></div>
+      </form>
+
+      <form class="panel guide" id="pG" role="tabpanel" aria-labelledby="tG" novalidate hidden>
+        <div class="bgem" id="bgG" aria-hidden="true"></div>
+        <h2>Ask the AI Guide</h2>
+        <p class="sub">The calculated chart is given to the AI as it is. It interprets; it never recalculates. Offered for reflection, not as scientifically validated prediction, and not a substitute for medical, legal or financial advice.</p>
+        <fieldset class="grp" style="border:0"><legend class="lab">Zodiac</legend>
+          <div class="pills"><label><input type="radio" name="sys" value="Vedic (Rashi / D1)" checked>Vedic (Rashi / D1)</label><label><input type="radio" name="sys" value="Western (Tropical)">Western (Tropical)</label><label><input type="radio" name="sys" value="Both, compared">Compare both</label></div>
+        </fieldset>
+        <div class="grp two"><div class="inp"><label class="lab" for="ex2">Explanation</label><select id="ex2"><option>My default</option><option>Beginner</option><option>Technical</option></select></div></div>
+        <div class="grp inp"><label class="lab" for="q">Your question</label><textarea id="q" placeholder="What does my Moon&rsquo;s nakshatra suggest about my temperament?" aria-describedby="qE"></textarea><p class="err" id="qE" role="alert"></p></div>
+        <div class="chips" aria-label="Suggested questions" id="sq"></div>
+        <div class="foot"><button class="go" type="submit" id="goG">Ask</button><span class="note">Choosing a suggestion only fills the box.</span></div>
+      </form>
+    </div>
+
+    <aside class="birth" aria-labelledby="bH">
+      <h2 id="bH">Birth details</h2>
+      <p class="sub">Used by both. Filled in from your saved profile if you have one.</p>
+      <div class="fill"><button type="button" class="ghost" id="useP">Use saved profile (demo)</button><span class="on" id="onP" hidden>Filled from your saved profile &middot; Sample</span><button type="button" class="link" id="clrP" hidden>Clear</button></div>
+      <div class="grp two">
+        <div class="inp"><label class="lab" for="bd">Birth date</label><input id="bd" type="date" aria-describedby="bdE"><p class="err" id="bdE" role="alert"></p></div>
+        <div class="inp"><label class="lab" for="bt">Birth time</label><input id="bt" type="time" aria-describedby="btE"><p class="err" id="btE" role="alert"></p></div>
+      </div>
+      <div class="inp" style="margin-top:-2px"><label class="lab" for="bc">Time confidence</label><select id="bc"><option>Exact - I know the time</option><option>Approximate - within an hour or so</option><option>Unknown - I do not know the time</option></select></div>
+      <div class="grp inp" style="margin-top:20px"><label class="lab" for="tz">Timezone</label><input id="tz" type="text" placeholder="e.g. Asia/Kolkata" autocomplete="off"><p class="hint" style="margin-top:6px">Leave blank to detect from coordinates.</p></div>
+      <div class="grp two" style="margin-top:18px">
+        <div class="inp"><label class="lab" for="la">Latitude</label><input id="la" type="text" inputmode="decimal" placeholder="18.9756" aria-describedby="laE"><p class="err" id="laE" role="alert"></p></div>
+        <div class="inp"><label class="lab" for="lo">Longitude</label><input id="lo" type="text" inputmode="decimal" placeholder="72.8258" aria-describedby="loE"><p class="err" id="loE" role="alert"></p></div>
+      </div>
+      <ol class="how"><li><b>01</b><span>The system calculates.</span></li><li><b>02</b><span>The AI interprets.</span></li><li><b>03</b><span>You decide.</span></li></ol>
+    </aside>
+  </div>
+</main>
+<footer><p>Celestara treats astrology as an interpretive and traditional framework, not scientifically validated prediction. This page is a prototype: nothing is sent to a server, and the saved profile is a sample.</p></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+/* page sky (same as Home) */
+function sky(){
+  var c=$('#bg'),x=c.getContext('2d'),d=Math.min(devicePixelRatio||1,1.5),w=c.width=Math.round(innerWidth*d),h=c.height=Math.round(innerHeight*d),r=rng(5),i;
+  var g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#02030a');g.addColorStop(1,'#050a1c');x.fillStyle=g;x.fillRect(0,0,w,h);
+  x.save();x.translate(w*.62,h*.45);x.rotate(-.42);
+  for(i=0;i<9;i++){var gx=(i-4)*w*.14,rad=h*.35,gg=x.createRadialGradient(gx,0,0,gx,0,rad);gg.addColorStop(0,i>2&&i<6?'rgba(235,220,190,.06)':'rgba(200,170,130,.035)');gg.addColorStop(1,'rgba(200,170,130,0)');x.fillStyle=gg;x.fillRect(gx-rad,-rad,rad*2,rad*2)}
+  for(i=0;i<5000;i++){var u=(r()+r()+r()-1.5)*w*.9,v=(r()+r()+r()+r()-2)*h*.16*(1-Math.abs(u)/(w*.8));x.fillStyle='rgba(255,'+(225+Math.round(r()*30))+','+(190+Math.round(r()*60))+','+(.1+r()*.4)+')';x.fillRect(u,v,d*.9,d*.9)}
+  x.restore();
+  var cols=['255,255,255','255,255,255','190,210,255','255,226,190','255,200,140'];
+  for(i=0;i<800;i++){var s=r()<.04?1.8:1,a=.2+r()*.7;x.fillStyle='rgba('+cols[Math.floor(r()*5)]+','+a+')';x.fillRect(r()*w,r()*h,s*d,s*d)}
+}
+var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(sky,150)});sky();
+
+/* line emblems (engraved sun with an orbit; eye in a sunburst) */
+function pt(r,a){var t=a*Math.PI/180;return[(32+r*Math.cos(t)).toFixed(1),(32+r*Math.sin(t)).toFixed(1)]}
+function rays(n,r1,ra,rb){var s='',i,a,p,q;for(i=0;i<n;i++){a=i*360/n;p=pt(r1,a);q=pt(i%2?ra:rb,a);s+='<path d="M'+p[0]+' '+p[1]+'L'+q[0]+' '+q[1]+'"/>'}return s}
+function svg(inner){return'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">'+inner+'</svg>'}
+var SUN=svg(rays(16,17,22,27)+'<circle cx="32" cy="32" r="12"/><circle cx="32" cy="32" r="6"/><ellipse cx="32" cy="32" rx="30" ry="9" transform="rotate(-24 32 32)" stroke-width="1" opacity=".7"/><circle cx="55" cy="21" r="2.4" fill="currentColor" stroke="none"/>');
+var EYE=svg(rays(20,19,24,28)+'<path d="M12 32Q32 15 52 32Q32 49 12 32Z"/><circle cx="32" cy="32" r="7.5"/><circle cx="32" cy="32" r="3" fill="currentColor"/><circle cx="34.5" cy="29.5" r="1" fill="#03040b" stroke="none"/>');
+$('#emR').innerHTML=SUN;$('#emG').innerHTML=EYE;$('#bgR').innerHTML=SUN;$('#bgG').innerHTML=EYE;
+
+/* hero: three original tarot cards in a fan, a textured crescent, orbits and sparkles, over a nebula */
+(function(){
+  function star4(cx,cy,r){var k=r*.22;return'M'+cx+' '+(cy-r)+'L'+(cx+k)+' '+(cy-k)+'L'+(cx+r)+' '+cy+'L'+(cx+k)+' '+(cy+k)+'L'+cx+' '+(cy+r)+'L'+(cx-k)+' '+(cy+k)+'L'+(cx-r)+' '+cy+'L'+(cx-k)+' '+(cy-k)+'Z'}
+  function dots(a,r,o){return a.map(function(p){return'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(p[2]||r)+'" fill="#f6e7bd" opacity="'+(o||.8)+'"/>'}).join('')}
+  function art(k){
+    var g='url(#cg'+k+')',s='',i,a,r;
+    if(k==='moon'){
+      s+='<circle cx="84" cy="108" r="46" fill="rgba(242,197,92,.1)"/>'+dots([[44,76],[120,72],[56,136],[124,128],[100,64,1.2],[70,66,1.2]],1.4,.8);
+      s+='<circle cx="80" cy="108" r="30" fill="'+g+'" mask="url(#mm'+k+')"/>';
+      var ph=[52,68,84,100,116];ph.forEach(function(x,j){s+='<circle cx="'+x+'" cy="168" r="5" fill="none" stroke="#d8b46a" stroke-width=".9"/>';
+        if(j===1)s+='<path d="M'+x+' 163A5 5 0 0 0 '+x+' 173Z" fill="#d8b46a"/>';if(j===2)s+='<circle cx="'+x+'" cy="168" r="5" fill="#d8b46a"/>';if(j===3)s+='<path d="M'+x+' 163A5 5 0 0 1 '+x+' 173Z" fill="#d8b46a"/>'});
+      s+='<g fill="none" stroke="#d8b46a" stroke-width=".9"><path d="M28 192q14 -8 28 0t28 0t28 0t28 0" opacity=".9"/><path d="M28 202q14 -8 28 0t28 0t28 0t28 0" opacity=".6"/><path d="M28 212q14 -8 28 0t28 0t28 0t28 0" opacity=".35"/></g>'}
+    if(k==='star'){
+      var d='';for(i=0;i<16;i++){a=(i*22.5-90)*Math.PI/180;r=i%2?8:(i%4===0?46:26);d+=(i?'L':'M')+(84+r*Math.cos(a)).toFixed(1)+' '+(122+r*Math.sin(a)).toFixed(1)}
+      s+='<circle cx="84" cy="122" r="50" fill="rgba(242,197,92,.1)"/><path d="'+d+'Z" fill="'+g+'"/>';
+      var cp=[[40,72],[58,92],[46,118],[38,150],[62,172]],cq=[[128,66],[112,88],[126,112],[116,148],[132,176]];
+      [cp,cq].forEach(function(c){s+='<polyline points="'+c.map(function(p){return p.join(',')}).join(' ')+'" fill="none" stroke="rgba(246,231,189,.5)" stroke-width=".8"/>'+dots(c,1.8,.95)});
+      s+=dots([[84,70,1.2],[84,176,1.2],[100,196,1.2],[66,200,1.2]],1.2,.7)}
+    if(k==='wheel'){
+      s+='<circle cx="84" cy="128" r="52" fill="rgba(242,197,92,.09)"/><g fill="none" stroke="#d8b46a"><circle cx="84" cy="128" r="46" stroke-width="1.1"/><circle cx="84" cy="128" r="36" stroke-width=".7"/><circle cx="84" cy="128" r="14" stroke-width=".9"/></g><g stroke="#d8b46a" stroke-width=".8">';
+      for(i=0;i<36;i++){a=i*10*Math.PI/180;r=i%3===0?46:42;s+='<path d="M'+(84+36*Math.cos(a)).toFixed(1)+' '+(128+36*Math.sin(a)).toFixed(1)+'L'+(84+r*Math.cos(a)).toFixed(1)+' '+(128+r*Math.sin(a)).toFixed(1)+'"/>'}
+      s+='</g>';for(i=0;i<12;i++){a=(i*30+15)*Math.PI/180;s+='<circle cx="'+(84+25*Math.cos(a)).toFixed(1)+'" cy="'+(128+25*Math.sin(a)).toFixed(1)+'" r="1.5" fill="#f6e7bd" opacity=".8"/>'}
+      s+='<path d="'+star4(84,128,9)+'" fill="'+g+'"/>'+dots([[54,92,3],[118,160,3],[96,92,2.4]],2.4,1)+dots([[40,70],[128,76],[44,186],[126,192]],1.3,.7)}
+    return s}
+  function card(k,title,num){
+    var g='url(#cg'+k+')',s='<svg viewBox="0 0 168 268" aria-hidden="true"><defs><linearGradient id="cb'+k+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1a38"/><stop offset="1" stop-color="#050a1c"/></linearGradient><linearGradient id="cg'+k+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a2"/><stop offset=".5" stop-color="#d8b46a"/><stop offset="1" stop-color="#8a6a30"/></linearGradient><clipPath id="cp'+k+'"><path d="M28 214V110A56 56 0 0 1 140 110V214Z"/></clipPath><mask id="mm'+k+'"><rect width="168" height="268" fill="#fff"/><circle cx="96" cy="100" r="26" fill="#000"/></mask></defs>';
+    s+='<rect x="1" y="1" width="166" height="266" rx="12" fill="url(#cb'+k+')" stroke="'+g+'" stroke-width="2"/><rect x="9" y="9" width="150" height="250" rx="7" fill="none" stroke="rgba(216,180,106,.5)"/>';
+    [[17,17],[151,17],[17,251],[151,251]].forEach(function(p){s+='<path d="'+star4(p[0],p[1],5)+'" fill="#d8b46a"/>'});
+    s+='<text x="84" y="32" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" letter-spacing="3" fill="#d8b46a">'+num+'</text>';
+    s+='<path d="M28 214V110A56 56 0 0 1 140 110V214Z" fill="#081027"/><g clip-path="url(#cp'+k+')">'+art(k)+'</g><path d="M28 214V110A56 56 0 0 1 140 110V214Z" fill="none" stroke="'+g+'" stroke-width="1"/>';
+    s+='<path d="M44 228H124" stroke="#d8b46a" stroke-width=".7" opacity=".5"/><text x="84" y="247" text-anchor="middle" font-family="Instrument Serif,serif" font-size="16" letter-spacing="3" fill="#ecd9a3">'+title+'</text></svg>';
+    return s}
+  var crescent='<svg class="crs" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="crg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a2"/><stop offset=".6" stop-color="#d8b46a"/><stop offset="1" stop-color="#8a6a30"/></linearGradient><mask id="crm"><rect width="120" height="120" fill="#fff"/><circle cx="76" cy="46" r="42" fill="#000"/></mask></defs><g mask="url(#crm)"><circle cx="52" cy="62" r="46" fill="url(#crg)"/><g fill="none" stroke="rgba(90,62,22,.55)" stroke-width="1"><circle cx="24" cy="48" r="7"/><circle cx="34" cy="86" r="5"/><circle cx="52" cy="104" r="8"/><circle cx="18" cy="70" r="3"/></g></g></svg>';
+  var orbit='<svg class="orbt" viewBox="0 0 500 280" aria-hidden="true"><g fill="none" stroke="rgba(216,180,106,.38)" stroke-width="1"><g transform="rotate(-12 250 140)"><ellipse cx="250" cy="140" rx="240" ry="82"/><circle cx="490" cy="140" r="3.5" fill="#d8b46a" stroke="none"/></g><g transform="rotate(18 250 140)"><ellipse cx="250" cy="140" rx="205" ry="122" stroke-dasharray="2 7"/><circle cx="45" cy="140" r="2.6" fill="#f6e7bd" stroke="none"/></g></g></svg>';
+  var C=[['moon','THE MOON','XVIII',-14,70,74],['star','THE STAR','XVII',0,196,34],['wheel','THE WHEEL','X',14,322,82]],h='<div class="glow"></div>'+orbit+crescent;
+  C.forEach(function(c,i){h+='<div class="tc" style="--r:'+c[3]+'deg;left:'+c[4]+'px;top:'+c[5]+'px;animation-delay:'+(-i*2.3)+'s">'+card(c[0],c[1],c[2])+'</div>'});
+  var r=rng(11),i2;for(i2=0;i2<9;i2++){var sz=8+Math.round(r()*8);h+='<svg class="spk" style="left:'+Math.round(r()*520)+'px;top:'+Math.round(r()*370)+'px;width:'+sz+'px;height:'+sz+'px;animation-delay:'+(-r()*4).toFixed(1)+'s" viewBox="0 0 12 12" aria-hidden="true"><path d="'+star4(6,6,6)+'" fill="currentColor"/></svg>'}
+  $('#heroart').innerHTML=h;
+
+  /* constellations */
+  var cons=[[[980,40],[1040,70],[1090,52],[1150,100],[1120,150]],[[560,250],[610,215],[660,235],[700,190],[742,205]],[[30,330],[80,300],[120,330],[170,296]]],cs='';
+  cons.forEach(function(c){cs+='<polyline points="'+c.map(function(p){return p.join(',')}).join(' ')+'" fill="none" stroke="rgba(246,231,189,.28)" stroke-width="1"/>'+c.map(function(p){return'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.2" fill="#f6e7bd" opacity=".85"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="6" fill="#f6e7bd" opacity=".12"/>'}).join('')});
+  var cv=document.createElementNS('http://www.w3.org/2000/svg','svg');cv.setAttribute('class','cons');cv.setAttribute('viewBox','0 0 1240 560');cv.setAttribute('aria-hidden','true');cv.innerHTML=cs;$('.head').appendChild(cv);
+
+  /* nebula (blue and teal clouds with warm dust; drawn once, soft) */
+  var nb=document.createElement('div');nb.className='neb';nb.setAttribute('aria-hidden','true');nb.innerHTML='<canvas id="neb" width="600" height="300"></canvas>';$('main').insertBefore(nb,$('main').firstChild);
+  setTimeout(function(){
+    var c=$('#neb'),x=c.getContext('2d'),W=600,H=300,im=x.createImageData(W,H),D=im.data;
+    function hash(a,b){var q=Math.sin(a*127.1+b*311.7)*43758.5453;return q-Math.floor(q)}
+    function vn(a,b){var ai=Math.floor(a),bi=Math.floor(b),af=a-ai,bf=b-bi,u=af*af*(3-2*af),v=bf*bf*(3-2*bf);return hash(ai,bi)*(1-u)*(1-v)+hash(ai+1,bi)*u*(1-v)+hash(ai,bi+1)*(1-u)*v+hash(ai+1,bi+1)*u*v}
+    function fbm(a,b){var q=0,m=.5,k;for(k=0;k<5;k++){q+=m*vn(a,b);a=a*2.03+5.2;b=b*2.03+1.3;m*=.5}return q}
+    var px,py;
+    for(py=0;py<H;py++)for(px=0;px<W;px++){
+      var u=px/W,v=py/H,n=fbm(u*3.4,v*1.9),m=fbm(u*2.2+9,v*1.3+3),dn=Math.pow(Math.max(0,Math.min(1,(n-.36)*2.3)),1.5);
+      var w=.3+.95*Math.exp(-((u-.72)*(u-.72)/.07+(v-.45)*(v-.45)/.1))+.35*Math.exp(-((u-.08)*(u-.08)/.05+(v-.7)*(v-.7)/.08));
+      var warm=Math.max(0,m-.58)*2.4,o=(py*W+px)*4;
+      D[o]=22+60*warm+20*m;D[o+1]=44+40*warm+50*m;D[o+2]=104+10*warm+40*m;D[o+3]=Math.min(255,dn*w*230)}
+    x.putImageData(im,0,0);
+    var rr=rng(4),k;for(k=0;k<260;k++){x.fillStyle='rgba(255,'+(226+Math.round(rr()*29))+','+(190+Math.round(rr()*50))+','+(.25+rr()*.7)+')';var s2=rr()<.06?1.8:1;x.fillRect(rr()*W,rr()*H,s2,s2)}
+  },40);
+})();
+
+/* Guide panel: wash, frame curls, star, ink divider */
+(function(){
+  var pg=$('#pG'),svgNS='http://www.w3.org/2000/svg';
+  /* frame curls in the four corners */
+  var sp='';for(var t=0;t<9.2;t+=.25){var rr=2.2+t*1.9;sp+=(t?'L':'M')+(24+rr*Math.cos(t+3.4)).toFixed(1)+' '+(24+rr*Math.sin(t+3.4)).toFixed(1)}
+  var curl='<svg viewBox="0 0 72 72" fill="none" stroke="#f2c55c" opacity=".7" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="'+sp+'"/><path d="M26 6H66M6 26V66" opacity=".7"/><circle cx="24" cy="24" r="1.6" fill="#ffe9a6" stroke="none"/></svg>';
+  ['a','b','c','d'].forEach(function(k){var d=document.createElement('div');d.className='crn '+k;d.innerHTML=curl;pg.appendChild(d)});
+  /* the star: eight points, a little hand-drawn, with a soft pulse */
+  function pts(o,i,cx,cy,rot){var d='',k,a,r;for(k=0;k<16;k++){a=(k*22.5-90+rot)*Math.PI/180;r=k%2?i:(k%4===0?o:o*.62);d+=(k?'L':'M')+(cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1)}return d+'Z'}
+  var star='<svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="stg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(242,197,92,.5)"/><stop offset="1" stop-color="rgba(242,197,92,0)"/></radialGradient><linearGradient id="stf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a6"/><stop offset=".6" stop-color="#f2c55c"/><stop offset="1" stop-color="#b8892c"/></linearGradient></defs><circle class="gl" cx="60" cy="60" r="58" fill="url(#stg)"/><path d="'+pts(46,9,60,60,2)+'" fill="none" stroke="#ffe9a6" stroke-width="1" opacity=".5"/><path d="'+pts(44,9,60,60,0)+'" fill="url(#stf)" stroke="#5a3f14" stroke-width="1.2" stroke-linejoin="round"/><path d="M60 22V98M22 60H98" stroke="#5a3f14" stroke-width=".7" opacity=".55"/><circle cx="60" cy="60" r="4" fill="#fff6d6"/></svg>';
+  $('#bgG').innerHTML=star;
+  /* ink divider under the intro */
+  var ink=document.createElementNS(svgNS,'svg');ink.setAttribute('class','ink');ink.setAttribute('viewBox','0 0 420 24');ink.setAttribute('fill','none');ink.setAttribute('stroke','currentColor');ink.setAttribute('stroke-width','1.4');ink.setAttribute('stroke-linecap','round');ink.setAttribute('aria-hidden','true');
+  ink.innerHTML='<path d="M3 12c6-10 16-6 14 2c-2 6-10 4-8-1"/><path d="M24 12q18-9 36 0'+'t36 0'.repeat(10)+'"/><path d="M417 12c-6-10-16-6-14 2c2 6 10 4 8-1"/>';
+  pg.querySelector('.sub').insertAdjacentElement('afterend',ink);
+})();
+
+/* tabs */
+var T=[['#tR','#pR'],['#tG','#pG']];
+function pick(i,focus){T.forEach(function(p,j){var on=i===j;$(p[0]).setAttribute('aria-selected',on);$(p[0]).tabIndex=on?0:-1;$(p[1]).hidden=!on});if(focus)$(T[i][0]).focus()}
+T.forEach(function(p,i){$(p[0]).addEventListener('click',function(){pick(i)});$(p[0]).addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pick(1-i,true)}})});
+
+/* period help */
+var HELP={today:'Reads today’s transits against your natal chart.',week:'Looks ahead at the changes that actually fall in this week.',month:'Looks ahead at the changes that actually fall in this month.',birth:'Uses your natal chart alone, with no transits.'};
+function per(){return $('input[name=per]:checked').value}
+function help(){$('#perH').textContent=HELP[per()]}
+$$('input[name=per]').forEach(function(r){r.addEventListener('change',help)});help();
+
+/* suggestions only fill the box */
+['What does my Moon’s nakshatra suggest about my temperament?','What is Saturn doing in my chart right now?','How do my Vedic and Western charts differ?'].forEach(function(t){var b=document.createElement('button');b.type='button';b.className='ghost';b.textContent=t;b.addEventListener('click',function(){$('#q').value=t;err('qE','q','');$('#q').focus()});$('#sq').appendChild(b)});
+
+/* birth details */
+function err(id,inp,msg){$('#'+id).textContent=msg;$('#'+inp).setAttribute('aria-invalid',msg?'true':'false')}
+function num(v){return v.trim()===''||isNaN(+v)?NaN:+v}
+function checkBirth(){
+  var bad=null,unk=$('#bc').selectedIndex===2,la=num($('#la').value),lo=num($('#lo').value);
+  err('bdE','bd',$('#bd').value?'':'Enter your birth date.');
+  err('btE','bt',unk||$('#bt').value?'':'Enter your birth time, or choose “Unknown” above.');
+  err('laE','la',isNaN(la)?'Enter a latitude, such as 18.9756.':(la<-90||la>90?'Latitude is between −90 and 90.':''));
+  err('loE','lo',isNaN(lo)?'Enter a longitude, such as 72.8258.':(lo<-180||lo>180?'Longitude is between −180 and 180.':''));
+  ['bd','bt','la','lo'].forEach(function(k){if(!bad&&$('#'+k).getAttribute('aria-invalid')==='true')bad=k});
+  return bad}
+['bd','bt','la','lo'].forEach(function(k){$('#'+k).addEventListener('input',function(){if(this.getAttribute('aria-invalid')==='true')checkBirth()})});
+$('#bc').addEventListener('change',function(){if($('#btE').textContent)checkBirth()});
+$('#useP').addEventListener('click',function(){
+  $('#bd').value='1990-08-15';$('#bt').value='14:30';$('#bc').selectedIndex=0;$('#tz').value='Asia/Kolkata';$('#la').value='18.9756';$('#lo').value='72.8258';
+  ['bd','bt','la','lo'].forEach(function(k){err(k.charAt(0)==='b'?k+'E':k+'E',k,'')});
+  $('#useP').hidden=true;$('#onP').hidden=false;$('#clrP').hidden=false});
+$('#clrP').addEventListener('click',function(){['bd','bt','tz','la','lo'].forEach(function(k){$('#'+k).value=''});$('#bc').selectedIndex=0;$('#useP').hidden=false;$('#onP').hidden=true;$('#clrP').hidden=true;$('#bd').focus()});
+
+/* submit */
+var tt;function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('on')},3800)}
+function busy(btn,label,msg){btn.disabled=true;btn.textContent='Working…';setTimeout(function(){btn.disabled=false;btn.textContent=label;toast(msg)},rm?200:1100)}
+$('#pR').addEventListener('submit',function(e){e.preventDefault();var bad=checkBirth();if(bad){$('#'+bad).focus();return}
+  var p={today:'today’s',week:'this week’s',month:'this month’s',birth:'birth-chart'}[per()];
+  busy($('#goR'),'Get my reading','In the app this opens '+p+' reading, focus: '+$('#foc').value.toLowerCase()+'.')});
+$('#pG').addEventListener('submit',function(e){e.preventDefault();
+  var qOk=$('#q').value.trim().length>0;err('qE','q',qOk?'':'Type a question first, or choose a suggestion.');
+  var bad=checkBirth();if(!qOk){$('#q').focus();return}if(bad){$('#'+bad).focus();return}
+  busy($('#goG'),'Ask','In the app this sends your question to the Guide ('+$('input[name=sys]:checked').value+').')});
+$('#q').addEventListener('input',function(){if(this.value.trim())err('qE','q','')});
+})();
+</script>
+
+</body></html>

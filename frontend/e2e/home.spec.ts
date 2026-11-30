@@ -382,8 +382,9 @@ test.describe("the saved-profile strip", () => {
   test("the forms below start from the saved profile", async ({ page }) => {
     await signInWithProfile(page);
     await page.goto("/");
-    await expect(page.locator("#reading").getByLabel("Birth date")).toHaveValue("1990-08-15");
-    await expect(page.locator("#ask").getByLabel("Latitude")).toHaveValue("18.9756");
+    await expect(page.getByLabel("Birth date")).toHaveValue("1990-08-15");
+    await expect(page.getByLabel("Latitude")).toHaveValue("18.9756");
+    await expect(page.getByText("Filled from your saved profile")).toBeVisible();
   });
 });
 

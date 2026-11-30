@@ -3,6 +3,8 @@
  * components are styled with Tailwind). Rules for the design's sample tables, tabs and
  * dasha bar are left out: the real result components are used instead. */
 .cx{
+  /* the page column: 1240px on a laptop, wider as the screen grows, never past 1680px */
+  --page:clamp(1240px,78vw,1680px);
   --void:#03040b;--ink:#f1ede4;--ink2:#a9adc2;--ink3:#7d8299;
   --gold:#f2c55c;--gold-soft:rgba(242,197,92,.14);--star:#9db8ff;--warn:#ff9f80;
   --line:rgba(255,255,255,.14);--field:rgba(255,255,255,.04);--panel:rgba(8,10,22,.62);
@@ -17,7 +19,7 @@
 .cx .cx-sky{position:fixed;inset:0;width:100%;height:100%;z-index:0}
 .cx .cx-mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;font-size:11px}
 .cx .cx-top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:14px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:rgba(3,4,11,.72);border-bottom:1px solid var(--line)}
-.cx .cx-top>div{max-width:1240px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.cx .cx-top>div{max-width:var(--page);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .cx .cx-logo{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-size:26px;color:var(--gold)}
 .cx .cx-links{display:flex;gap:4px;align-items:center}
 .cx .cx-links a{padding:8px 14px;border-radius:8px;font-size:14px;color:var(--ink2);min-height:40px;display:flex;align-items:center}
@@ -25,7 +27,7 @@
 .cx .cx-links a[aria-current]{background:var(--gold-soft);color:var(--gold)}
 .cx .cx-login{border:1px solid var(--line);padding:9px 16px;border-radius:8px;font-size:14px;min-height:40px}
 .cx .cx-login:hover{border-color:var(--gold)}
-.cx .cx-shell{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding-block:48px 80px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+.cx .cx-shell{position:relative;z-index:1;max-width:var(--page);margin:0 auto;padding-block:48px 80px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
 .cx .cx-instr{position:sticky;top:96px;display:flex;flex-direction:column;gap:22px}
 .cx .cx-wheelbox{position:relative;width:100%;max-width:520px;aspect-ratio:1;margin-inline:auto}
 .cx .cx-wheelbox:before{content:"";position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(circle,rgba(242,197,92,.07),rgba(242,197,92,.02) 45%,transparent 70%)}
@@ -145,7 +147,7 @@
 .cx .cx-seg button[aria-pressed=true]{background:var(--ink);color:#0a0b14;font-weight:600}
 .cx .cx-askg{margin-top:20px;display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-size:15px}
 .cx .cx-askg:hover{background:var(--gold-soft)}
-.cx footer{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 0 60px;color:var(--ink3);font-size:13px;max-width:74ch;margin-inline:auto 0}
+.cx footer{position:relative;z-index:1;max-width:var(--page);margin:0 auto;padding:0 0 60px;color:var(--ink3);font-size:13px;max-width:74ch;margin-inline:auto 0}
 @media (max-width:960px){
 .cx .cx-shell{grid-template-columns:minmax(0,1fr);gap:36px;padding-block:28px 60px}
 .cx .cx-instr{position:static}

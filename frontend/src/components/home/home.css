@@ -1,7 +1,7 @@
 /* Ported from design/Celestara Home.html. Everything is scoped under .cx .hm and its classes are
  * prefixed hm-, so none of it reaches the reading and guide forms that follow the hub (those are styled
  * with Tailwind). The header, tokens and reduced-motion rule come from chart.css. */
-.cx .hm{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding-block:40px 80px}
+.cx .hm{position:relative;z-index:1;max-width:var(--page);margin:0 auto;padding-block:40px 80px}
 .cx .hm .hm-hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:40px;align-items:center}
 .cx .hm .hm-eyebrow{color:var(--gold);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .cx .hm h1{font-family:var(--serif);font-weight:400;font-size:clamp(50px,6.4vw,88px);line-height:.96;letter-spacing:-.02em;margin:14px 0 18px;text-wrap:balance}
@@ -25,7 +25,7 @@
 .cx .hm table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:8px}
 .cx .hm th{text-align:left;font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);padding:6px 10px 6px 0;border-bottom:1px solid var(--line)}
 .cx .hm td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);font-size:14px}
-.cx .hm .hm-scene{container-type:inline-size;position:relative;width:100%;max-width:700px;margin-inline:auto;aspect-ratio:600/740;
+.cx .hm .hm-scene{container-type:inline-size;position:relative;width:100%;max-width:clamp(700px,38vw,820px);margin-inline:auto;aspect-ratio:600/740;
   /* While the scene zooms, its own edges fade too (--edge goes from 1 to 0), so the galaxy that fills it melts into the page.
    * At rest the fade is off, so it never dims a planet standing near a side. */
   -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,var(--edge,1)) 0,#000 10%,#000 90%,rgba(0,0,0,var(--edge,1)) 100%),linear-gradient(180deg,rgba(0,0,0,var(--edge,1)) 0,#000 8%,#000 88%,rgba(0,0,0,var(--edge,1)) 100%);
@@ -129,12 +129,6 @@
 .cx .hm .hm-sq a:hover{border-color:var(--gold);color:var(--ink)}
 .cx .hm .hm-link{color:var(--gold);text-decoration:underline;text-underline-offset:3px;min-height:36px;display:inline-flex;align-items:center}
 .cx .hm .hm-off a.hm-go{text-decoration:none}
-.cx .hm-legacy{position:relative;z-index:1;max-width:1240px;margin:0 auto 90px;display:flex;flex-direction:column;gap:32px}
-.cx .hm-legacy>*{max-width:880px;width:100%}
-.cx .hm-legacy-head{max-width:1240px;margin:0 auto;position:relative;z-index:1}
-.cx .hm-legacy-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.4vw,44px);line-height:1}
-.cx .hm-legacy-head p{color:var(--ink2);margin-top:8px;max-width:56ch}
-.cx .hm-legacy section[id]{scroll-margin-top:96px}
 .cx .hm .hm-dashalords{font-family:var(--serif);font-size:30px;line-height:1}
 .cx .hm .hm-seg.hm-sm{align-self:flex-start}
 /* The two letters on a planet disc are generated content, not text: a button whose visible text ("Su") differs from its name ("Sun") fails WCAG 2.5.3 */

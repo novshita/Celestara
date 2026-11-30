@@ -171,3 +171,22 @@ test.describe("security headers", () => {
     }
   });
 });
+
+test.describe("screen sizes", () => {
+  // The page column grows with the screen (1240px on a laptop, up to 1680px on a big monitor) and
+  // nothing overflows, on every page, from a small phone to a 27-inch screen.
+  const column = (page: Page) => page.evaluate(() => Math.round(document.querySelector<HTMLElement>("main, .hm, .cx-shell")!.getBoundingClientRect().width));
+  for (const path of ["/guide", "/chart", "/profile", "/journal"]) {
+    for (const [width, height, wide] of [[320, 640, null], [1366, 768, 1240], [1920, 1080, 1498], [2560, 1440, 1680]] as const) {
+      test(`${path} at ${width}px`, async ({ page }) => {
+        await page.setViewportSize({ width, height });
+        await page.goto(path);
+        await page.waitForTimeout(500);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+        const w = await column(page);
+        if (wide) expect(Math.abs(w - wide)).toBeLessThanOrEqual(2);
+        else expect(w).toBeLessThanOrEqual(width);
+      });
+    }
+  }
+});

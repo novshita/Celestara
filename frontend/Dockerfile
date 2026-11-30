@@ -13,6 +13,12 @@ ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 
 FROM node:22-slim AS run
+# The base image is rebuilt only now and then, so it can lag behind Debian's
+# security fixes (the CI image scan fails on a fixable HIGH/CRITICAL finding).
+# Pull in whatever has been fixed since; no extra packages are installed.
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
 # The server needs only `node`. The npm bundled in the base image is a
 # separate dependency tree that vulnerability scans flag and nothing here
 # uses at runtime, so it is removed.

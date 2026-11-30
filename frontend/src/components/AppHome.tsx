@@ -1,8 +1,7 @@
 import { DesignShell } from "@/components/chart/DesignShell";
-import { AiGuideForm } from "@/components/AiGuideForm";
+import { ReadingGuide } from "@/components/ask/ReadingGuide";
 import { HomeHub } from "@/components/home/HomeHub";
 import { PatternsNote } from "@/components/PatternsNote";
-import { ReadingForm } from "@/components/ReadingForm";
 import { getDashboard, stripFrom, type ProfileStrip } from "@/lib/dashboard";
 import { birthDefaults, getSavedBirth } from "@/lib/profile";
 import { loadSky } from "@/lib/sky";
@@ -20,7 +19,7 @@ const one = (value: string | string[] | undefined): string => (typeof value === 
 
 /**
  * The app's home: the hub (the sky now and three ways in) and, below it, the reading and Guide
- * forms the hub's doors lead to. Signed in, it is `/`; for anyone, it is `/guide`.
+ * section the hub's doors lead to. Signed in, it is `/`; for anyone, it is `/guide`.
  *
  * The doors only choose: `?period=`, `?focus=`, `?depth=` and `?q=` pre-fill the forms below,
  * and nothing is sent until the visitor presses a form's own button. Each is checked against
@@ -51,24 +50,18 @@ export async function AppHome({ searchParams }: { searchParams: Promise<Search> 
     <DesignShell current="home">
       <HomeHub sky={sky} homePath={signedIn ? "/" : "/guide"} strip={strip} />
 
-      <div className="hm-legacy-head">
-        <h2>Your reading and the Guide</h2>
-        <p>
-          Choose above, or fill these in here. Your birth details are filled in from your saved profile if you have
-          one. Nothing is sent until you press the button on a form.
-        </p>
-      </div>
-      <div className="hm-legacy">
+      <ReadingGuide
+        key={`${period}-${focus}-${depth}-${question}`}
+        defaults={defaults}
+        saved={saved.status}
+        initialMode={question ? "guide" : "reading"}
+        initialKind={period}
+        initialFocus={focus ?? (period ? "" : undefined)}
+        initialDepth={depth}
+        initialQuestion={question}
+      >
         <PatternsNote />
-        <ReadingForm
-          key={`${period}-${focus}-${depth}`}
-          defaults={defaults}
-          initialKind={period}
-          initialFocus={focus ?? (period ? "" : undefined)}
-          initialDepth={depth}
-        />
-        <AiGuideForm key={`${question}-${depth}`} defaults={defaults} initialQuestion={question} initialDepth={depth} />
-      </div>
+      </ReadingGuide>
     </DesignShell>
   );
 }
