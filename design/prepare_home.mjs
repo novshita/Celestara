@@ -37,9 +37,9 @@ const images = await page.evaluate(() => {
     result.stars = webp(c);
   }
 
-  // the great planet: marbled teal; drawn at 660 (the size it is shown at)
+  // the great planet: marbled teal; drawn at 1320, twice the 660 it is shown at, so it stays sharp on dense screens
   {
-    const N = 660, c = document.createElement("canvas"); c.width = c.height = N;
+    const N = 1320, c = document.createElement("canvas"); c.width = c.height = N;
     const x = c.getContext("2d"), im = x.createImageData(N, N), D = im.data;
     const hash = (a, b) => { const h = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return h - Math.floor(h); };
     const vn = (a, b) => { const ai = Math.floor(a), bi = Math.floor(b), af = a - ai, bf = b - bi, u = af * af * (3 - 2 * af), v = bf * bf * (3 - 2 * bf); return hash(ai, bi) * (1 - u) * (1 - v) + hash(ai + 1, bi) * u * (1 - v) + hash(ai, bi + 1) * (1 - u) * v + hash(ai + 1, bi + 1) * u * v; };
@@ -69,6 +69,17 @@ const images = await page.evaluate(() => {
     }
     const banks = [[110, 540, 150, 34], [500, 520, 150, 34], [300, 700, 300, 22], [40, 600, 70, 12], [560, 610, 70, 12]];
     banks.forEach((b) => { for (let j = 0; j < b[3]; j++) { const rr = 34 + r() * 54, ang = r() * 6.28, dist = Math.sqrt(r()) * b[2]; puff(b[0] + Math.cos(ang) * dist * 1.1, b[1] + Math.sin(ang) * dist * 0.38, rr); } });
+    // wisps: break the smooth puffs up with fine noise so the banks read as cloud, not as blurred discs
+    const W = c.width, H = c.height, im = x.getImageData(0, 0, W, H), D = im.data;
+    const hash = (a, b) => { const h = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return h - Math.floor(h); };
+    const vn = (a, b) => { const ai = Math.floor(a), bi = Math.floor(b), af = a - ai, bf = b - bi, u = af * af * (3 - 2 * af), v = bf * bf * (3 - 2 * bf); return hash(ai, bi) * (1 - u) * (1 - v) + hash(ai + 1, bi) * u * (1 - v) + hash(ai, bi + 1) * (1 - u) * v + hash(ai + 1, bi + 1) * u * v; };
+    for (let py = 0; py < H; py++) for (let px = 0; px < W; px++) {
+      const o = (py * W + px) * 4 + 3; if (!D[o]) continue;
+      let n = 0, m = 0.5, a = px / 70, b = py / 56; for (let i = 0; i < 5; i++) { n += m * vn(a, b); a = a * 2.1 + 3.1; b = b * 2.1 + 7.7; m *= 0.5; }
+      D[o] = Math.min(255, D[o] * (0.55 + 0.9 * n));
+      const lift = (n - 0.5) * 36; D[o - 3] = Math.max(0, Math.min(255, D[o - 3] + lift)); D[o - 2] = Math.max(0, Math.min(255, D[o - 2] + lift)); D[o - 1] = Math.max(0, Math.min(255, D[o - 1] + lift));
+    }
+    x.putImageData(im, 0, 0);
     result.clouds = webp(c);
   }
   return result;

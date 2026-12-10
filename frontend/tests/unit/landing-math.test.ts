@@ -6,6 +6,7 @@ import {
   clamp,
   e2,
   e3,
+  miniWheel,
   pol,
   seg,
   wheel,
@@ -55,14 +56,30 @@ describe("the wheel drawing", () => {
     expect(svg.match(/class="wl"/g)).toHaveLength(12);
     expect(svg.match(/class="wt"/g)).toHaveLength(72);
     for (const label of WHEEL_LABELS) expect(svg).toContain(`>${label}</text>`);
-    expect(svg).not.toContain('class="wp');
+    expect(svg).not.toContain("<image");
+    expect(svg).not.toContain('class="wh"');
   });
 
   it("adds the nine sample planets and their aspect lines only when asked", () => {
     const svg = wheel(true);
     expect(SAMPLE_PLANETS).toHaveLength(9);
-    expect(svg.match(/class="wp( sun)?"/g)).toHaveLength(9);
-    expect(svg.match(/class="wp sun"/g)).toHaveLength(1);
+    // each planet is its picture, the Sun's with a glow, and each has a two-letter caption
+    expect(svg.match(/<image href="\/grahas\/[a-z]+\.webp"/g)).toHaveLength(9);
+    expect(svg.match(/class="wsun"/g)).toHaveLength(1);
+    expect(svg.match(/class="wpl"/g)).toHaveLength(9);
     expect(svg.match(/class="wa"/g)).toHaveLength(5);
+    // twelve houses from the ascendant, numbered, with the middle caption
+    expect(svg.match(/class="wh"/g)).toHaveLength(12);
+    expect(svg.match(/class="wn"/g)).toHaveLength(12);
+    expect(svg).toContain("SAMPLE CHART");
+  });
+
+  it("draws a small birth chart for the hero card: ring, twelve houses with the ascendant, nine planets", () => {
+    const svg = miniWheel();
+    expect(svg).toContain('aria-hidden="true"');
+    expect(svg.match(/class="mw-h"/g)).toHaveLength(11);
+    expect(svg.match(/class="mw-a"/g)).toHaveLength(1);
+    expect(svg.match(/class="mw-p"/g)).toHaveLength(8);
+    expect(svg.match(/class="mw-s"/g)).toHaveLength(1);
   });
 });

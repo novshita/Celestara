@@ -405,6 +405,19 @@ class LoginRequest(BaseModel):
     password: str = Field(min_length=1, max_length=200)
 
 
+class ForgotPasswordRequest(BaseModel):
+    """Ask for a password reset link by email."""
+
+    email: EmailStr
+
+
+class ResetPasswordRequest(BaseModel):
+    """Choose a new password with the token from a reset link."""
+
+    token: str = Field(min_length=20, max_length=200)
+    password: str = Field(min_length=8, max_length=200)
+
+
 class AuthTokenResponse(BaseModel):
     """A bearer token. Send it as `Authorization: Bearer <token>`."""
 
