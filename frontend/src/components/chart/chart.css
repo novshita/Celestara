@@ -27,8 +27,8 @@
 .cx .cx-links a[aria-current]{background:var(--gold-soft);color:var(--gold)}
 .cx .cx-login{border:1px solid var(--line);padding:9px 16px;border-radius:8px;font-size:14px;min-height:40px}
 .cx .cx-login:hover{border-color:var(--gold)}
-.cx .cx-shell{position:relative;z-index:1;max-width:var(--page);margin:0 auto;padding-block:48px 80px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
-.cx .cx-instr{position:sticky;top:96px;display:flex;flex-direction:column;gap:22px}
+.cx .cx-shell{position:relative;z-index:1;max-width:var(--page);margin:0 auto;padding-block:48px 80px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:start}
+.cx .cx-instr{order:2;position:sticky;top:96px;display:flex;flex-direction:column;gap:22px}
 .cx .cx-wheelbox{position:relative;width:100%;max-width:520px;aspect-ratio:1;margin-inline:auto}
 .cx .cx-wheelbox:before{content:"";position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(circle,rgba(242,197,92,.07),rgba(242,197,92,.02) 45%,transparent 70%)}
 .cx .cx-wheelbox svg{position:relative;width:100%;height:100%;display:block;overflow:visible}
@@ -150,7 +150,7 @@
 .cx footer{position:relative;z-index:1;max-width:var(--page);margin:0 auto;padding:0 0 60px;color:var(--ink3);font-size:13px;max-width:74ch;margin-inline:auto 0}
 @media (max-width:960px){
 .cx .cx-shell{grid-template-columns:minmax(0,1fr);gap:36px;padding-block:28px 60px}
-.cx .cx-instr{position:static}
+.cx .cx-instr{position:static;order:0}
 .cx .cx-wheelbox{max-width:340px}
 /* design hid the other links on small screens; they stay reachable here */
   .cx .cx-top>div{flex-wrap:wrap}.cx .cx-links a{padding:8px 10px}
