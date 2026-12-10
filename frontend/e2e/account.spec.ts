@@ -34,8 +34,9 @@ test.describe("signed out", () => {
       await expect(page.getByRole("heading", { level: 1, name: view.title })).toBeVisible();
       await expect(page.getByText("Account required")).toBeVisible();
       await expect(page.getByRole("link", { name: view.title, exact: true })).toHaveAttribute("aria-current", "page");
-      await expect(door(page)).not.toHaveClass(/ac-open/);
-      await expect(door(page)).toContainText("Sealed");
+      const pic = page.getByTestId(view.path === "/journal" ? "art" : "door");
+      await expect(pic).not.toHaveClass(/ac-open/);
+      await expect(pic).toContainText(view.path === "/journal" ? "Your sky, in your words" : "Your saved sky");
       await expect(page.getByRole("heading", { level: 2, name: view.opens })).toBeVisible();
       // the sample is only to look at: it cannot be reached or heard
       const sample = page.getByTestId("sample");
@@ -131,10 +132,9 @@ test.describe("signed out", () => {
     await page.getByRole("button", { name: "Log out" }).click();
     await expect(page.getByText("Account required")).toBeVisible();
 
-    await page.goto("/journal"); // another page: the door works on both
+    await page.goto("/journal"); // the Journal shows the hands, which speed up while signing in
     await logIn(page, email);
-    await expect(door(page)).toHaveClass(/ac-open/);
-    await expect(door(page)).toContainText("Open");
+    await expect(page.getByTestId("art")).toHaveClass(/ac-open/);
     await expect(signInForm(page).getByRole("button", { name: /Opening/ })).toBeDisabled();
     await expect(page.getByRole("button", { name: "New entry" })).toBeVisible({ timeout: 15_000 });
     await expect(page.getByText(`Signed in as ${email}`)).toBeVisible();

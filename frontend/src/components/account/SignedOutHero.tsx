@@ -7,6 +7,8 @@ import { loginAction, registerAction, type AuthFormState } from "@/app/auth-acti
 import { checkCredentials, hasErrors, type AuthMode, type CredentialErrors } from "@/lib/account";
 
 import { SealedDoor } from "./SealedDoor";
+import { SpaceArt } from "./SpaceArt";
+import { TapestryArt } from "./TapestryArt";
 
 const IDLE: AuthFormState = { status: "idle" };
 const NO_ERRORS: CredentialErrors = { email: "", password: "" };
@@ -183,7 +185,7 @@ export function SignedOutHero({ view }: { view: SignedOutView }) {
           Everything else on Celestara works without an account. Your birth data and conversations are only saved if you choose to.
         </p>
       </div>
-      <SealedDoor open={busy} />
+      {view === "journal" ? <SpaceArt open={busy} /> : view === "profile" ? <TapestryArt open={busy} /> : <SealedDoor open={busy} />}
     </section>
   );
 }
