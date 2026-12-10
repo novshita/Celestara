@@ -16,12 +16,16 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.timeutil import as_utc, utc_now
-from app.db.models import AuthSession, User
+from app.db.models import AuthSession, PasswordResetToken, User
 from app.domain.auth import generate_session_token, hash_password, hash_token, verify_password
 
 #: How long a session stays valid after login. Overridable for tests, which
 #: is also why this is read at call time rather than import time.
 _DEFAULT_SESSION_TTL_DAYS = 30
+
+#: How long a password reset link works. Short, because anyone who reads the
+#: email can use it.
+RESET_TOKEN_TTL_MINUTES = 60
 
 
 def _session_ttl_days() -> int:
@@ -40,6 +44,10 @@ class EmailAlreadyRegisteredError(ValueError):
 
 class InvalidCredentialsError(ValueError):
     """Email/password did not match. Never says which one was wrong."""
+
+
+class InvalidResetTokenError(ValueError):
+    """The reset link is unknown, already used, or past its expiry."""
 
 
 class InvalidSessionError(ValueError):
@@ -125,4 +133,58 @@ def delete_account(db: Session, user: User) -> None:
     orphaned row.
     """
     db.delete(user)
+    db.commit()
+
+
+def start_password_reset(db: Session, email: str) -> tuple[User, str] | None:
+    """Make a one-time reset token for the account with this email.
+
+    Returns `(user, raw_token)`, or None when no account has that email. The
+    caller sends the same answer either way, so this cannot be used to find out
+    which emails have accounts. Earlier unused tokens for the user are dropped, so
+    only the newest link works. The raw token is returned once and only its hash
+    is stored.
+    """
+    user = db.scalars(select(User).where(User.email == email)).first()
+    if user is None:
+        return None
+
+    for old in db.scalars(
+        select(PasswordResetToken).where(PasswordResetToken.user_id == user.id)
+    ):
+        db.delete(old)
+
+    token = generate_session_token()
+    db.add(
+        PasswordResetToken(
+            user_id=user.id,
+            token_hash=hash_token(token),
+            expires_at=utc_now() + timedelta(minutes=RESET_TOKEN_TTL_MINUTES),
+        )
+    )
+    db.commit()
+    return user, token
+
+
+def finish_password_reset(db: Session, token: str, new_password: str) -> None:
+    """Set a new password from a reset token, then end every session.
+
+    Raises `InvalidResetTokenError` for an unknown, used or expired token. All of
+    the user's sessions are deleted so anyone who had the old password (or a stolen
+    session) is logged out, and the token is deleted so it works only once.
+    """
+    row = db.scalars(
+        select(PasswordResetToken).where(PasswordResetToken.token_hash == hash_token(token))
+    ).first()
+    if row is None or row.used_at is not None or as_utc(row.expires_at) < utc_now():
+        raise InvalidResetTokenError("reset link is invalid or has expired")
+
+    user = db.get(User, row.user_id)
+    if user is None:
+        raise InvalidResetTokenError("reset link is invalid or has expired")
+
+    user.password_hash = hash_password(new_password)
+    for session in list(user.sessions):
+        db.delete(session)
+    db.delete(row)
     db.commit()

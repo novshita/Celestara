@@ -70,7 +70,8 @@ export function useJourney() {
   const stepRef = useRef<() => void>(() => {});
   const step = useCallback(() => {
     const r = run.current;
-    r.cur += (r.tgt - r.cur) * 0.06;
+    // Half the old pace: gentler on the eyes.
+    r.cur += (r.tgt - r.cur) * 0.03;
     if (Math.abs(r.tgt - r.cur) < 0.002) r.cur = r.tgt;
     render();
     if (r.cur === r.tgt) {

@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import { LogoMark } from "@/components/Logo";
 import { designFonts } from "@/lib/fonts";
 import { startLanding } from "./engine";
+import { miniWheel } from "./math";
 import "./landing.css";
 
 /**
@@ -16,6 +17,55 @@ import "./landing.css";
  * React renders this markup once; engine.ts drives every animated style from
  * scroll position, so nothing here holds state.
  */
+const MINI_WHEEL = miniWheel();
+
+/** A tiny sample of the chart each callout opens: shapes only (the callout's own text says what it is). */
+function Mini({ kind }: { kind: "dasha" | "transit" | "moon" | "compare" }) {
+  const rose = "rgba(236,170,200,.55)";
+  const gold = "#f4d27a";
+  if (kind === "dasha") {
+    // a Dasha timeline: periods of different lengths, the current one lit
+    const widths = [30, 22, 38, 26, 34];
+    let x = 0;
+    return (
+      <svg className="mini" viewBox="0 0 156 20" width="156" height="20" aria-hidden="true" focusable="false">
+        {widths.map((w, i) => {
+          const r = <rect key={i} x={x} y={i === 1 ? 2 : 5} width={w} height={i === 1 ? 14 : 10} rx="2" fill={i === 1 ? gold : rose} />;
+          x += w + 2;
+          return r;
+        })}
+      </svg>
+    );
+  }
+  if (kind === "compare") {
+    // the tropical and sidereal zodiacs, shifted by the ayanamsa
+    return (
+      <svg className="mini" viewBox="0 0 156 26" width="156" height="26" aria-hidden="true" focusable="false">
+        <rect x="0" y="2" width="132" height="8" rx="2" fill={rose} />
+        <rect x="24" y="16" width="132" height="8" rx="2" fill={gold} />
+        <path d="M0 13h24" stroke={gold} strokeWidth="1" strokeDasharray="2 2" />
+      </svg>
+    );
+  }
+  const ticks = kind === "moon" ? 27 : 12;
+  return (
+    <svg className="mini" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">
+      <circle cx="20" cy="20" r="17" fill="none" stroke={rose} strokeWidth="1" />
+      {Array.from({ length: ticks }, (_, i) => {
+        const a = (i / ticks) * Math.PI * 2 - Math.PI / 2;
+        const lit = (kind === "moon" && i === 4) || (kind === "transit" && i === 10);
+        const r1 = lit ? 12 : 14;
+        return <line key={i} x1={20 + 17 * Math.cos(a)} y1={20 + 17 * Math.sin(a)} x2={20 + r1 * Math.cos(a)} y2={20 + r1 * Math.sin(a)} stroke={lit ? gold : rose} strokeWidth={lit ? 2.4 : 1} />;
+      })}
+      {kind === "moon" ? (
+        <circle cx="20" cy="20" r="5" fill="#e6ebf4" />
+      ) : (
+        [[20, 9, 1], [28, 24, 0], [12, 26, 0]].map(([cx, cy, on], i) => <circle key={i} cx={cx} cy={cy} r={on ? 3 : 2.2} fill={on ? gold : "#e6ebf4"} />)
+      )}
+    </svg>
+  );
+}
+
 export function Landing() {
   const root = useRef<HTMLDivElement>(null);
 
@@ -72,7 +122,10 @@ export function Landing() {
               <div className="hud" id="hud">
                 <span className="chip">Natal chart · sample</span>
                 <div className="frame" />
-                <pre>{"LAT  18.9756° N\nLON  72.8258° E\nAYANAMSA  LAHIRI"}</pre>
+                <div className="hudbody">
+                  <div className="mw" dangerouslySetInnerHTML={{ __html: MINI_WHEEL }} />
+                  <pre>{"LAT  18.9756° N\nLON  72.8258° E\nAYANAMSA  LAHIRI\nASC  ARI 12° (sample)"}</pre>
+                </div>
               </div>
               <p className="cap" id="cap">Calculated first.<br />Interpreted second.<br />Decided by you.</p>
               <div className="hint" id="hint">Scroll to enter <i aria-hidden="true" /></div>
@@ -90,10 +143,10 @@ export function Landing() {
 
             <div className="layer" id="L3">
               <p className="acct" id="acct">Two traditions, one moment of birth. Swiss Ephemeris calculations place every planet in the Vedic sidereal zodiac and the Western tropical zodiac, so you can see not only how the two differ, but why.</p>
-              <Link className="hs" href="/chart?lens=dasha" style={{ left: "57%", top: "33%" }}><span className="dot" /><span><span className="lab">Vimshottari Dasha</span><em className="mono">Jupiter · Saturn (sample)</em></span></Link>
-              <Link className="hs" href="/chart?lens=transit" style={{ left: "80%", top: "37%" }}><span className="dot" /><span><span className="lab">Gochar transit</span><em className="mono">Saturn · 11th bhava (sample)</em></span></Link>
-              <Link className="hs" href="/chart?lens=vedic&body=Moon" style={{ left: "56%", top: "70%" }}><span className="dot" /><span><span className="lab">Moon · Nakshatra</span><em className="mono">Read from your chart</em></span></Link>
-              <Link className="hs" href="/chart?lens=compare" style={{ left: "81%", top: "72%" }}><span className="dot" /><span><span className="lab">Compare</span><em className="mono">Tropical − ayanamsa = sidereal</em></span></Link>
+              <Link className="hs ic-dasha" href="/chart?lens=dasha" style={{ left: "57%", top: "33%" }}><span className="dot" /><span><span className="lab">Vimshottari Dasha</span><em className="mono">Jupiter · Saturn (sample)</em><Mini kind="dasha" /></span></Link>
+              <Link className="hs ic-transit" href="/chart?lens=transit" style={{ left: "80%", top: "37%" }}><span className="dot" /><span><span className="lab">Gochar transit</span><em className="mono">Saturn · 11th bhava (sample)</em><Mini kind="transit" /></span></Link>
+              <Link className="hs ic-moon" href="/chart?lens=vedic&body=Moon" style={{ left: "58%", top: "63%" }}><span className="dot" /><span><span className="lab">Moon · Nakshatra</span><em className="mono">Read from your chart</em><Mini kind="moon" /></span></Link>
+              <Link className="hs ic-compare" href="/chart?lens=compare" style={{ left: "81%", top: "72%" }}><span className="dot" /><span><span className="lab">Compare</span><em className="mono">Tropical − ayanamsa = sidereal</em><Mini kind="compare" /></span></Link>
             </div>
 
             <div className="layer" id="L4">

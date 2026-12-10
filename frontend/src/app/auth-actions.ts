@@ -7,7 +7,10 @@ import {
   loginUser,
   logoutSession,
   registerUser,
+  requestPasswordReset,
+  resetPassword,
 } from "@/lib/backend";
+import { MIN_PASSWORD_LENGTH } from "@/lib/account";
 import { clearSession, getSessionToken, setSession } from "@/lib/session";
 
 export type AuthFormState =
@@ -97,4 +100,47 @@ export async function logoutAction(_formData: FormData): Promise<void> {
 
   await clearSession();
   refresh();
+}
+
+/** "Forgot password": asks for a reset link. Always reads as success once the request was made,
+ * because the backend does not say whether the email has an account. */
+export async function forgotPasswordAction(
+  _previous: AuthFormState,
+  formData: FormData,
+): Promise<AuthFormState> {
+  const email = String(formData.get("email") ?? "").trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return { status: "error", message: "Enter the email you signed up with.", fieldErrors: { email: "Enter the email you signed up with." } };
+  }
+  try {
+    await requestPasswordReset(email);
+  } catch (error) {
+    return toErrorState(error, "Could not send the link. Please try again.");
+  }
+  return { status: "success" };
+}
+
+/** Chooses a new password from a reset link. The backend ends every session on success, so the
+ * browser's own sign-in is cleared too and the person logs in again with the new password. */
+export async function resetPasswordAction(
+  _previous: AuthFormState,
+  formData: FormData,
+): Promise<AuthFormState> {
+  const token = String(formData.get("token") ?? "");
+  const password = String(formData.get("password") ?? "");
+  const confirm = String(formData.get("confirm") ?? "");
+  if (password.length < MIN_PASSWORD_LENGTH) {
+    const message = `Use at least ${MIN_PASSWORD_LENGTH} characters.`;
+    return { status: "error", message, fieldErrors: { password: message } };
+  }
+  if (password !== confirm) {
+    return { status: "error", message: "The two passwords do not match.", fieldErrors: { confirm: "The two passwords do not match." } };
+  }
+  try {
+    await resetPassword(token, password);
+  } catch (error) {
+    return toErrorState(error, "Could not change the password. Please try again.");
+  }
+  await clearSession();
+  return { status: "success" };
 }

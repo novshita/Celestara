@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { startTransition, useActionState, useEffect, useId, useRef, useState } from "react";
 
@@ -179,6 +180,11 @@ export function SignedOutHero({ view }: { view: SignedOutView }) {
 
           {state.status === "error" && !hasFieldErrors && (
             <p className="ac-err" role="alert" style={{ marginTop: 12 }}>{state.message}</p>
+          )}
+          {mode === "login" && (
+            <p className="ac-fine" style={{ marginTop: 14 }}>
+              <Link href="/forgot-password">Forgot your password?</Link>
+            </p>
           )}
         </form>
         <p className="ac-fine">
