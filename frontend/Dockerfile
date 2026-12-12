@@ -1,18 +1,18 @@
 # Celestara web app. Build from the frontend/ directory:
 #   docker build -t celestara-frontend frontend
-FROM node:22-slim AS deps
+FROM node:26-slim AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
-FROM node:22-slim AS build
+FROM node:26-slim AS build
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 
-FROM node:22-slim AS run
+FROM node:26-slim AS run
 # The base image is rebuilt only now and then, so it can lag behind Debian's
 # security fixes (the CI image scan fails on a fixable HIGH/CRITICAL finding).
 # Pull in whatever has been fixed since; no extra packages are installed.
