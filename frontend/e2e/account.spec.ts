@@ -534,3 +534,54 @@ test.describe("the signed-in Journal", () => {
     });
   }
 });
+
+test.describe("forgot password", () => {
+  test("the log in form links to it, and it says the same thing for any email", async ({ page }) => {
+    await page.goto("/profile");
+    await page.getByRole("link", { name: "Forgot your password?" }).click();
+    await expect(page).toHaveURL(/\/forgot-password$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Forgot your password?" })).toBeVisible();
+
+    await page.getByRole("button", { name: "Send reset link" }).click();
+    await expect(page.getByRole("alert").filter({ hasText: "Enter the email you signed up with." })).toBeVisible();
+
+    await page.getByLabel("Email").fill(uniqueEmail());
+    await page.getByRole("button", { name: "Send reset link" }).click();
+    await expect(page.getByRole("status")).toContainText("If that email has an account, a reset link is on its way");
+  });
+
+  test("a reset link with a wrong code says so and offers a new one", async ({ page }) => {
+    await page.goto("/reset-password?token=this-is-not-a-real-reset-token-at-all");
+    await page.getByLabel("New password", { exact: true }).fill("a brand new password");
+    await page.getByLabel("Repeat it", { exact: true }).fill("a brand new password");
+    await page.getByRole("button", { name: "Change password" }).click();
+    await expect(page.getByRole("alert").filter({ hasText: "invalid or has expired" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Ask for a new link" })).toBeVisible();
+  });
+
+  test("the new password is checked before it is sent", async ({ page }) => {
+    await page.goto("/reset-password?token=this-is-not-a-real-reset-token-at-all");
+    await page.getByLabel("New password", { exact: true }).fill("short");
+    await page.getByLabel("Repeat it", { exact: true }).fill("short");
+    await page.getByRole("button", { name: "Change password" }).click();
+    await expect(page.getByText("Use at least 8 characters.")).toBeVisible();
+
+    await page.getByLabel("New password", { exact: true }).fill("a brand new password");
+    await page.getByLabel("Repeat it", { exact: true }).fill("something different");
+    await page.getByRole("button", { name: "Change password" }).click();
+    await expect(page.getByText("The two passwords do not match.")).toBeVisible();
+  });
+
+  test("a reset page with no code points back to asking for one", async ({ page }) => {
+    await page.goto("/reset-password");
+    await expect(page.getByRole("link", { name: "Ask for a new reset link" })).toBeVisible();
+  });
+
+  for (const path of ["/forgot-password", "/reset-password?token=this-is-not-a-real-reset-token-at-all"]) {
+    test(`${path.split("?")[0]} is accessible`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.locator("h1")).toBeVisible();
+      expect(await violations(page)).toEqual([]);
+    });
+  }
+});

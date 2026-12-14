@@ -28,7 +28,8 @@ export function startGalaxy(canvas: HTMLCanvasElement, animate: boolean): () => 
     x.setTransform(1, 0, 0, 1, 0, 0);
     x.fillStyle = "#030816";
     x.fillRect(0, 0, W, H);
-    const rot = t * 0.00022;
+    // One turn in about two minutes; the doorway shows it zoomed ~5x, so faster looked like a blur of dots.
+    const rot = t * 0.00005;
     const cx = W * 0.5;
     const cy = H * 0.46;
     const g = x.createRadialGradient(cx, cy, 0, cx, cy, W * 0.5);

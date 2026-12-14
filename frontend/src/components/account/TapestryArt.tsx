@@ -6,6 +6,8 @@ import { useEffect, useRef } from "react";
 const OFFSET = 147;
 const CENTRE = 515;
 const CANVAS = 1030;
+/** The canvas holds twice the pixels so the stars stay sharp on dense screens. */
+const DENSITY = 2;
 const ON_PICTURE: [number, number, number][] = [
   [192, 148, 14], [223, 136, 13], [199, 201, 12], [211, 278, 13], [197, 290, 12], [176, 383, 14], [515, 196, 14],
   [433, 238, 14], [528, 246, 13], [516, 260, 13], [502, 362, 14], [545, 482, 14], [50, 8, 12], [210, 16, 14],
@@ -50,6 +52,7 @@ export function TapestryArt({ open }: { open: boolean }) {
     const cv = canvas.current;
     const ctx = cv?.getContext("2d");
     if (!cv || !ctx) return;
+    ctx.scale(DENSITY, DENSITY);
     const stars = makeStars();
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const draw = (t: number) => {
@@ -59,20 +62,27 @@ export function TapestryArt({ open }: { open: boolean }) {
         const a = (0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * 0.001 * s.speed + s.phase))) * (dist > 372 ? Math.max(0, 1 - (dist - 372) / 190) : 1);
         if (a < 0.02) continue;
         const R = s.r * 0.4;
-        const g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, R * 1.7);
-        g.addColorStop(0, `rgba(255,240,190,${(0.9 * a).toFixed(2)})`);
-        g.addColorStop(0.35, `rgba(255,214,130,${(0.35 * a).toFixed(2)})`);
-        g.addColorStop(1, "rgba(255,200,110,0)");
-        ctx.fillStyle = g;
-        ctx.fillRect(s.x - R * 1.7, s.y - R * 1.7, R * 3.4, R * 3.4);
-        ctx.strokeStyle = `rgba(255,240,200,${(0.85 * a).toFixed(2)})`;
-        ctx.lineWidth = 1.2;
+        // soft glow, then a thin tapered sparkle (two slim diamonds), then a bright core
+        const halo = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, R * 3);
+        halo.addColorStop(0, `rgba(255,236,170,${(0.55 * a).toFixed(2)})`);
+        halo.addColorStop(0.3, `rgba(255,214,130,${(0.2 * a).toFixed(2)})`);
+        halo.addColorStop(1, "rgba(255,200,110,0)");
+        ctx.fillStyle = halo;
+        ctx.fillRect(s.x - R * 3, s.y - R * 3, R * 6, R * 6);
+        ctx.fillStyle = `rgba(255,244,210,${(0.8 * a).toFixed(2)})`;
+        const L = R * 1.5;
+        const w = R * 0.14;
         ctx.beginPath();
-        ctx.moveTo(s.x - R * 1.4, s.y);
-        ctx.lineTo(s.x + R * 1.4, s.y);
-        ctx.moveTo(s.x, s.y - R * 1.4);
-        ctx.lineTo(s.x, s.y + R * 1.4);
-        ctx.stroke();
+        ctx.moveTo(s.x - L, s.y);
+        ctx.quadraticCurveTo(s.x - w, s.y - w, s.x, s.y - L);
+        ctx.quadraticCurveTo(s.x + w, s.y - w, s.x + L, s.y);
+        ctx.quadraticCurveTo(s.x + w, s.y + w, s.x, s.y + L);
+        ctx.quadraticCurveTo(s.x - w, s.y + w, s.x - L, s.y);
+        ctx.fill();
+        ctx.fillStyle = `rgba(255,255,245,${(0.95 * a).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, Math.max(0.9, R * 0.16), 0, Math.PI * 2);
+        ctx.fill();
       }
     };
     draw(0);
@@ -117,7 +127,7 @@ export function TapestryArt({ open }: { open: boolean }) {
             <i className="ac-ringlt" />
             <i className="ac-sph" />
           </div>
-          <canvas ref={canvas} width={CANVAS} height={CANVAS} />
+          <canvas ref={canvas} width={CANVAS * DENSITY} height={CANVAS * DENSITY} />
         </div>
         <span className="ac-dcap">{open ? "Welcome" : "Your saved sky"}</span>
       </div>

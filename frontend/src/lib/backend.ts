@@ -83,7 +83,10 @@ async function request(
   });
 
   if (!response.ok) {
-    const errorBody = (await response.json()) as ApiErrorResponse;
+    const errorBody = (await response.json().catch(() => null)) as ApiErrorResponse | null;
+    // Not our error shape (a proxy page, an older backend's {"detail": ...}): a plain Error,
+    // which callers already treat as "something went wrong", not a crash in their catch.
+    if (typeof errorBody?.code !== "string") throw new Error(`Backend answered ${response.status}`);
     throw new BackendError(errorBody);
   }
 
@@ -163,6 +166,18 @@ export async function loginUser(
   password: string,
 ): Promise<AuthTokenResponse> {
   return post<AuthTokenResponse>("/api/v1/auth/login", { email, password });
+}
+
+/** Asks for a password reset link. The backend answers the same whether or not the email has an
+ * account, so neither does this. */
+export async function requestPasswordReset(email: string): Promise<void> {
+  await request("/api/v1/auth/forgot-password", { method: "POST", body: JSON.stringify({ email }) });
+}
+
+/** Sets a new password from a reset link's token (a 204 with no body). Throws a `BackendError`
+ * with code `INVALID_RESET_TOKEN` when the link is unknown, used or expired. */
+export async function resetPassword(token: string, password: string): Promise<void> {
+  await request("/api/v1/auth/reset-password", { method: "POST", body: JSON.stringify({ token, password }) });
 }
 
 /** No request body and a 204 response - doesn't go through `post()`, which

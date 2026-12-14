@@ -29,6 +29,7 @@ from app.services.astrology.vedic.dasha import DashaUnavailableError
 from app.services.auth.service import (
     EmailAlreadyRegisteredError,
     InvalidCredentialsError,
+    InvalidResetTokenError,
     InvalidSessionError,
 )
 from app.services.conversations.service import ConversationNotFoundError
@@ -51,6 +52,7 @@ class ErrorCode(str, Enum):
 
     EMAIL_ALREADY_REGISTERED = "EMAIL_ALREADY_REGISTERED"
     INVALID_CREDENTIALS = "INVALID_CREDENTIALS"
+    INVALID_RESET_TOKEN = "INVALID_RESET_TOKEN"
     AUTH_REQUIRED = "AUTH_REQUIRED"
     NOT_FOUND = "NOT_FOUND"
     AI_UNAVAILABLE = "AI_UNAVAILABLE"
@@ -200,6 +202,17 @@ def register_error_handlers(app: FastAPI) -> None:
             status.HTTP_401_UNAUTHORIZED,
             ErrorCode.INVALID_CREDENTIALS,
             "Email or password is incorrect.",
+        )
+
+    @app.exception_handler(InvalidResetTokenError)
+    async def _invalid_reset_token(
+        request: Request, exc: InvalidResetTokenError
+    ) -> JSONResponse:
+        return _response(
+            request,
+            status.HTTP_400_BAD_REQUEST,
+            ErrorCode.INVALID_RESET_TOKEN,
+            "This reset link is invalid or has expired. Ask for a new one.",
         )
 
     @app.exception_handler(InvalidSessionError)
@@ -427,6 +440,14 @@ LOGIN_ERROR_RESPONSES: dict[int | str, dict[str, object]] = {
         "Email or password did not match",
         ErrorCode.INVALID_CREDENTIALS,
         "Email or password is incorrect.",
+    ),
+}
+
+RESET_PASSWORD_ERROR_RESPONSES: dict[int | str, dict[str, object]] = {
+    400: error_response(
+        "The reset link is invalid, used or expired",
+        ErrorCode.INVALID_RESET_TOKEN,
+        "This reset link is invalid or has expired. Ask for a new one.",
     ),
 }
 

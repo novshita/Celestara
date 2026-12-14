@@ -9,6 +9,8 @@ const FROM = { x: 470, y: 360 };
 /** The planet's disc, so streaks are not drawn across it. */
 const EARTH = { x: 205, y: 340, r: 270 };
 const COUNT = 90;
+/** The canvas holds twice the picture's pixels so streaks stay sharp on dense screens. */
+const DENSITY = 2;
 
 type Streak = { a: number; d: number; v: number; w: number };
 
@@ -35,6 +37,7 @@ export function SpaceArt({ open }: { open: boolean }) {
   useEffect(() => {
     const ctx = canvas.current?.getContext("2d");
     if (!ctx) return;
+    ctx.scale(DENSITY, DENSITY);
     const streaks = Array.from({ length: COUNT }, () => fresh(true));
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const draw = (dt: number) => {
@@ -71,6 +74,7 @@ export function SpaceArt({ open }: { open: boolean }) {
   return (
     <div className="ac-dwrap ac-space" aria-hidden="true">
       <div className={`ac-art${open ? " ac-open" : ""}`} data-testid="art">
+        <div className="ac-aura" />
         <div className="ac-pic">
         {/* eslint-disable-next-line @next/next/no-img-element -- fixed decorative painting */}
         <img src="/account/space.webp" alt="" width={W} height={H} />
@@ -78,7 +82,7 @@ export function SpaceArt({ open }: { open: boolean }) {
           {/* eslint-disable-next-line @next/next/no-img-element -- same painting, drifting inside the planet */}
           <img src="/account/space.webp" alt="" width={W} height={H} />
         </div>
-        <canvas ref={canvas} width={W} height={H} />
+        <canvas ref={canvas} width={W * DENSITY} height={H * DENSITY} />
         </div>
         <span className="ac-dcap">{open ? "Opening" : "Your sky, in your words"}</span>
       </div>

@@ -27,6 +27,12 @@ export const SAMPLE_PLANETS: readonly (readonly [string, number])[] = [
   ["Ve", 295], ["Sa", 330], ["Ra", 100], ["Ke", 280],
 ];
 
+/** The picture each planet is drawn with (the same ones as the Home page's arc), and its size on the wheel. */
+const PLANET_PICTURE: Record<string, readonly [string, number, number]> = {
+  Su: ["sun", 62, 62], Mo: ["moon", 46, 46], Ma: ["mars", 46, 46], Me: ["mercury", 40, 40], Ju: ["jupiter", 62, 62],
+  Ve: ["venus", 52, 52], Sa: ["saturn", 96, 47], Ra: ["rahu", 56, 56], Ke: ["ketu", 52, 52],
+};
+
 /** Pairs of SAMPLE_PLANETS indices joined by an aspect line. */
 const SAMPLE_ASPECTS: readonly (readonly [number, number])[] = [
   [0, 4], [4, 8], [0, 2], [1, 6], [3, 5],
@@ -62,6 +68,20 @@ export function wheel(planets: boolean): string {
     s += `<line class="wt" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"/>`;
   }
   if (planets) {
+    // Twelve houses from the ascendant (left), counted anticlockwise, and a caption in the middle
+    for (let i = 0; i < 12; i++) {
+      const a = pol(120, 190 - i * 30);
+      const b = pol(300, 190 - i * 30);
+      s += `<line class="wh" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"/>`;
+      const q = pol(250, 190 - i * 30 - 15);
+      s += `<text class="wn" x="${f(q[0])}" y="${f(q[1])}">${i + 1}</text>`;
+    }
+    const asc = pol(150, 190);
+    s +=
+      `<text class="wc wg" x="${f(asc[0])}" y="${f(asc[1] - 14)}">ASC</text>` +
+      '<text class="wc" x="500" y="478">SAMPLE CHART</text>' +
+      '<text class="wc wd" x="500" y="506">18.98° N · 72.83° E</text>' +
+      '<text class="wc wd" x="500" y="530">LAHIRI</text>';
     for (const [i, j] of SAMPLE_ASPECTS) {
       const a = pol(290, SAMPLE_PLANETS[i][1]);
       const b = pol(290, SAMPLE_PLANETS[j][1]);
@@ -69,10 +89,37 @@ export function wheel(planets: boolean): string {
     }
     for (const [code, deg] of SAMPLE_PLANETS) {
       const q = pol(360, deg);
+      const [slug, w, h] = PLANET_PICTURE[code];
       s +=
-        `<circle class="wp${code === "Su" ? " sun" : ""}" cx="${f(q[0])}" cy="${f(q[1])}" r="19"/>` +
-        `<text class="wpl" x="${f(q[0])}" y="${f(q[1])}">${code}</text>`;
+        `<image href="/grahas/${slug}.webp" x="${f(q[0] - w / 2)}" y="${f(q[1] - h / 2)}" width="${w}" height="${h}"` +
+        (code === "Su" ? ' class="wsun"' : "") +
+        ` preserveAspectRatio="xMidYMid meet"/>` +
+        `<text class="wpl" x="${f(q[0])}" y="${f(q[1] + h / 2 + 14)}">${code}</text>`;
     }
   }
   return s + "</svg>";
+}
+
+/** A small birth chart for the hero's sample card: the zodiac ring, the twelve houses with the
+ * ascendant in gold, and the sample planets as dots (the Sun in gold). Shapes only. */
+export function miniWheel(): string {
+  let s = '<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g class="mw-turn">';
+  s += '<circle class="mw-r" cx="100" cy="100" r="94"/><circle class="mw-r" cx="100" cy="100" r="76"/><circle class="mw-r" cx="100" cy="100" r="30"/>';
+  for (let i = 0; i < 12; i++) {
+    const sign = polAt(76, 94, 180 + i * 30);
+    s += `<line class="mw-r" x1="${f(sign[0])}" y1="${f(sign[1])}" x2="${f(sign[2])}" y2="${f(sign[3])}"/>`;
+    const house = polAt(30, 76, 190 - i * 30);
+    s += `<line class="${i === 0 ? "mw-a" : "mw-h"}" x1="${f(house[0])}" y1="${f(house[1])}" x2="${f(house[2])}" y2="${f(house[3])}"/>`;
+  }
+  for (const [code, deg] of SAMPLE_PLANETS) {
+    const a = (deg * Math.PI) / 180;
+    s += `<circle class="${code === "Su" ? "mw-s" : "mw-p"}" cx="${f(100 + 62 * Math.cos(a))}" cy="${f(100 + 62 * Math.sin(a))}" r="${code === "Su" ? 6 : 4.2}"/>`;
+  }
+  return s + "</g></svg>";
+}
+
+/** The ends of a line from radius `r1` to `r2` at `deg`, around (100, 100): x1, y1, x2, y2. */
+function polAt(r1: number, r2: number, deg: number): [number, number, number, number] {
+  const a = (deg * Math.PI) / 180;
+  return [100 + r1 * Math.cos(a), 100 + r1 * Math.sin(a), 100 + r2 * Math.cos(a), 100 + r2 * Math.sin(a)];
 }

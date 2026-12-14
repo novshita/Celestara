@@ -64,15 +64,15 @@
 /* tapestry (Profile): feathered into the sky, a spill of its own blue, twinkling stars past its edge, light round the ring */
 .cx .ac .ac-dwrap.ac-tap{-webkit-mask-image:none;mask-image:none}
 .cx .ac .ac-orr{position:relative;width:600px;max-width:100%;aspect-ratio:1;--img:url(/account/tapestry.jpg)}
-.cx .ac .ac-orr .ac-halo{position:absolute;left:-24%;top:-24%;width:148%;height:148%;background:var(--img) center/cover;filter:blur(48px) saturate(1.45) brightness(1.1);opacity:.6;-webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent 100%);mask-image:radial-gradient(closest-side,#000 30%,transparent 100%);animation:ac-breathe 6.5s ease-in-out infinite;transition:opacity 1.2s;pointer-events:none}
+.cx .ac .ac-orr .ac-halo{position:absolute;left:-24%;top:-24%;width:148%;height:148%;background:var(--img) center/cover;filter:blur(48px) saturate(1.1) brightness(.9);opacity:.3;-webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent 100%);mask-image:radial-gradient(closest-side,#000 30%,transparent 100%);animation:ac-breathe 6.5s ease-in-out infinite;transition:opacity 1.2s;pointer-events:none}
 .cx .ac .ac-orr .ac-par{position:absolute;inset:0}
-.cx .ac .ac-orr .ac-pc2{position:absolute;inset:0;-webkit-mask-image:radial-gradient(circle closest-side,#000 74%,rgba(0,0,0,.6) 88%,rgba(0,0,0,.18) 96%,transparent 100%);mask-image:radial-gradient(circle closest-side,#000 74%,rgba(0,0,0,.6) 88%,rgba(0,0,0,.18) 96%,transparent 100%);transition:filter 1.4s,transform 1.8s}
-.cx .ac .ac-orr .ac-pimg{position:absolute;inset:0;background:var(--img) center/cover}
+.cx .ac .ac-orr .ac-pc2{position:absolute;inset:0;-webkit-mask-image:radial-gradient(circle closest-side,#000 56%,rgba(0,0,0,.7) 74%,rgba(0,0,0,.25) 90%,transparent 100%);mask-image:radial-gradient(circle closest-side,#000 56%,rgba(0,0,0,.7) 74%,rgba(0,0,0,.25) 90%,transparent 100%);transition:filter 1.4s,transform 1.8s}
+.cx .ac .ac-orr .ac-pimg{position:absolute;inset:0;background:var(--img) center/cover;mix-blend-mode:screen;filter:brightness(.95) saturate(.85) contrast(1.1)}
 .cx .ac .ac-orr canvas{position:absolute;left:-20%;top:-20%;width:140%;height:140%;mix-blend-mode:screen;pointer-events:none}
 .cx .ac .ac-orr .ac-ringlt{position:absolute;left:4.1%;top:2.9%;width:91%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 76%,rgba(255,226,150,.8) 95%,transparent 100%);-webkit-mask-image:radial-gradient(circle closest-side,transparent 92%,#000 94%,#000 99%,transparent 100%);mask-image:radial-gradient(circle closest-side,transparent 92%,#000 94%,#000 99%,transparent 100%);mix-blend-mode:screen;animation:ac-ring 16s linear infinite}
 .cx .ac .ac-orr .ac-sph{position:absolute;left:44.2%;top:61.8%;width:26%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,228,150,.6),rgba(255,200,110,.18) 55%,transparent);mix-blend-mode:screen;animation:ac-breathe2 4.6s ease-in-out infinite}
 .cx .ac .ac-orr.ac-open .ac-pc2{filter:brightness(1.25) saturate(1.12);transform:scale(1.04)}
-.cx .ac .ac-orr.ac-open .ac-halo{opacity:1}
+.cx .ac .ac-orr.ac-open .ac-halo{opacity:.7}
 .cx .ac .ac-orr.ac-open .ac-sph{animation-duration:1.4s}
 .cx .ac .ac-orr .ac-dcap{position:absolute;bottom:0}
 @keyframes ac-breathe{50%{opacity:.85;scale:1.03}}
@@ -81,14 +81,15 @@
 @media (prefers-reduced-motion:reduce){.cx .ac .ac-orr .ac-halo,.cx .ac .ac-orr .ac-ringlt,.cx .ac .ac-orr .ac-sph{animation:none}}
 /* planet and stars (Journal): feathered into the sky; the lit surface drifts, streaks fan out across the stars */
 .cx .ac .ac-dwrap.ac-space{-webkit-mask-image:none;mask-image:none}
-.cx .ac .ac-art{position:relative;width:min(760px,100%);aspect-ratio:1058/590}
-.cx .ac .ac-pic{position:absolute;inset:0;transition:filter 1.4s;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 74%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 74%,transparent 100%)}
+.cx .ac .ac-art{position:relative;width:150%;max-width:1300px;flex:none;aspect-ratio:1058/590}
+.cx .ac .ac-pic{position:absolute;inset:0;transition:filter 1.4s;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 38%,rgba(0,0,0,.6) 62%,rgba(0,0,0,.2) 82%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 38%,rgba(0,0,0,.6) 62%,rgba(0,0,0,.2) 82%,transparent 100%)}
+.cx .ac .ac-aura{position:absolute;left:-12%;top:-20%;width:124%;height:140%;background:url(/account/space.webp) center/cover;filter:blur(46px) saturate(1.4) brightness(1.1);opacity:.55;-webkit-mask-image:radial-gradient(closest-side,#000 25%,transparent 100%);mask-image:radial-gradient(closest-side,#000 25%,transparent 100%);pointer-events:none}
 .cx .ac .ac-art.ac-open .ac-pic{filter:brightness(1.2) saturate(1.1)}
 .cx .ac .ac-pic img,.cx .ac .ac-pic canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
 .cx .ac .ac-earth{position:absolute;inset:0;-webkit-mask-image:radial-gradient(ellipse 23.8% 42.7% at 19.4% 57.6%,#000 82%,transparent 100%);mask-image:radial-gradient(ellipse 23.8% 42.7% at 19.4% 57.6%,#000 82%,transparent 100%)}
-.cx .ac .ac-earth img{animation:ac-drift 60s ease-in-out infinite alternate}
+.cx .ac .ac-earth img{animation:ac-drift 26s ease-in-out infinite alternate}
 .cx .ac .ac-art.ac-open .ac-earth img{animation-duration:12s}
-@keyframes ac-drift{from{transform:translateX(-4px)}to{transform:translateX(5px)}}
+@keyframes ac-drift{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
 @media (prefers-reduced-motion:reduce){.cx .ac .ac-earth img{animation:none}}
 .cx .ac .ac-art .ac-dcap{position:absolute;left:50%;bottom:2%;transform:translateX(-50%)}
 /* what is inside */

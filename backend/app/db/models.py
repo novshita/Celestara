@@ -64,6 +64,9 @@ class User(Base):
     ai_audit_records: Mapped[list[AiAuditRecord]] = relationship(
         back_populates="user", cascade="all, delete-orphan"
     )
+    password_resets: Mapped[list[PasswordResetToken]] = relationship(
+        cascade="all, delete-orphan"
+    )
 
 
 class BirthProfile(Base):
@@ -143,6 +146,30 @@ class AuthSession(Base):
 
     user: Mapped[User] = relationship(back_populates="sessions")
 
+
+
+class PasswordResetToken(Base):
+    """A one-time link for choosing a new password after forgetting the old one.
+
+    Like a session, only the token's hash is stored, so a database leak does
+    not hand over live reset links. It is short-lived and single use: `used_at`
+    is set the moment it works, and expired or used rows are never accepted.
+    """
+
+    __tablename__ = "password_reset_tokens"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+
+    token_hash: Mapped[str] = mapped_column(unique=True, index=True)
+    expires_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True))
+    used_at: Mapped[dt.datetime | None] = mapped_column(
+        DateTime(timezone=True), default=None
+    )
+
+    created_at: Mapped[dt.datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
 
 class UserPreferences(Base):
     """Settings a user keeps across visits (product spec §24, §29)."""
