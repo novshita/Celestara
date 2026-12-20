@@ -22,7 +22,7 @@ The experience is designed to feel like entering a living celestial observatory:
 | ⏳ Vimshottari Dasha timeline | ✅ Implemented |
 | 🌍 Transit / Gochar engine | ✅ Implemented |
 | 🌐 FastAPI endpoints | ✅ Implemented |
-| 🔐 Accounts, birth profile, journal | ✅ Implemented |
+| 🔐 Accounts, birth profile, journal | ✅ Implemented - including forgot / reset password (one-time link, valid 60 minutes) |
 | 🤖 AI Guide (Claude) | ✅ Implemented - curated knowledge (keyword retrieval), saved conversations, user-controlled memory, explanation depth, and the factors behind every answer |
 | 🪐 Planet exploration | ✅ Implemented - one call per planet: placement, current transit or aspects, and its description |
 | 🔒 Privacy controls | ✅ Implemented - delete memory, conversations, or everything in one call |
@@ -35,6 +35,17 @@ The experience is designed to feel like entering a living celestial observatory:
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Running on PostgreSQL, pre-launch checklist, backups and restore, updates |
 | [Celestara-product-spec.md](Celestara-product-spec.md) | Vision, user journeys, features, visual direction, safety, V1/V2 scope |
 | [Celestara-engineering-spec.md](Celestara-engineering-spec.md) | Architecture, calculation layer, AI orchestration, data model, testing, security |
+
+---
+
+## 🖼️ Screenshots
+
+| | |
+|---|---|
+| ![Landing page: planets, the zodiac wheel and the natal-chart sample](docs/screenshots/landing.jpg)<br>**Landing** - read the sky both ways | ![Home: the doorway scene with the great planet and the stairs](docs/screenshots/home.jpg)<br>**Home** - the doorway to the live sky |
+| ![The sky now: a Vedic wheel with the planets and signs](docs/screenshots/home-sky-wheel.jpg)<br>**The sky now** - Vedic, Western or both | ![Birth chart: the form on the left, the zodiac wheel on the right](docs/screenshots/birth-chart.jpg)<br>**Birth chart** - the form on the left, the wheel on the right |
+| ![Journal, signed out: a drifting planet and streaming stars](docs/screenshots/journal.jpg)<br>**Journal** - sealed until you log in | ![Profile, signed out: the tapestry of stars](docs/screenshots/profile.jpg)<br>**Profile** - your saved sky |
+| ![Forgot password page](docs/screenshots/forgot-password.jpg)<br>**Forgot password** - a reset link by email | |
 
 ---
 
@@ -98,6 +109,18 @@ TOKEN=$(curl -X POST localhost:8000/api/v1/auth/login \
 
 curl localhost:8000/api/v1/profile -H "Authorization: Bearer $TOKEN"
 ```
+
+**Forgot password.** `POST /api/v1/auth/forgot-password` with `{"email": ...}` always
+answers `202`, whether or not the account exists, so it cannot be used to find out
+who has one. If it does, an email carries a link to `/reset-password?token=...` on the
+frontend. The token works once, for 60 minutes; only its hash is stored. Choosing a new
+password (`POST /api/v1/auth/reset-password`) signs the account out everywhere. Requests are
+limited to 5 an hour per caller.
+
+| Variable | Purpose |
+|---|---|
+| `FRONTEND_URL` | Where the link points, e.g. `https://celestara.example`. Defaults to `http://localhost:3000`, so set it in production. |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`, `SMTP_STARTTLS` | The mail server. With `SMTP_HOST` unset nothing is sent and the message, link included, is written to the backend log - fine for local development, not for production. |
 
 ### 🤖 AI Guide
 
