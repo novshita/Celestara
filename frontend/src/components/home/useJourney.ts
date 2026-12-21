@@ -38,6 +38,7 @@ export function useJourney() {
     tgt: 0,
     raf: 0,
     settle: 0,
+    last: 0,
     focus: 0,
     trigger: null as HTMLElement | null,
   });
@@ -70,12 +71,17 @@ export function useJourney() {
   const stepRef = useRef<() => void>(() => {});
   const step = useCallback(() => {
     const r = run.current;
-    // Half the old pace: gentler on the eyes.
-    r.cur += (r.tgt - r.cur) * 0.03;
+    // Gentle: 3% of the remaining distance per 60 Hz frame, measured in time so a slow
+    // machine (or a CI runner) takes the same few seconds instead of several times longer.
+    const now = performance.now();
+    const dt = Math.min(100, r.last ? now - r.last : 16.7);
+    r.last = now;
+    r.cur += (r.tgt - r.cur) * (1 - Math.pow(0.97, dt / 16.7));
     if (Math.abs(r.tgt - r.cur) < 0.002) r.cur = r.tgt;
     render();
     if (r.cur === r.tgt) {
       r.raf = 0;
+      r.last = 0;
       if (r.tgt === 0) setOverlayOn(false);
       focusLater(r.tgt === 1 ? "back" : "trigger");
     } else {
@@ -100,7 +106,10 @@ export function useJourney() {
         focusLater(target === 1 ? "back" : "trigger");
         return;
       }
-      if (!r.raf) r.raf = requestAnimationFrame(() => stepRef.current());
+      if (!r.raf) {
+        r.last = 0;
+        r.raf = requestAnimationFrame(() => stepRef.current());
+      }
     },
     [render, focusLater],
   );
