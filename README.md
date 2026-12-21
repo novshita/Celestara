@@ -10,6 +10,12 @@ The experience is designed to feel like entering a living celestial observatory:
 
 ---
 
+## 🎬 A 15-second tour
+
+![A scroll through the landing page, into the live sky wheel and on to the birth chart form](docs/screenshots/overview.gif)
+
+*The landing page's scroll story, the doorway into the live sky, and the birth chart. Celestara needs its backend for calculations, so it isn't hosted; this is a recording of it running locally.*
+
 ## 🖼️ Screenshots
 
 | | |
@@ -17,7 +23,6 @@ The experience is designed to feel like entering a living celestial observatory:
 | ![Landing page: planets, the zodiac wheel and the natal-chart sample](docs/screenshots/landing.jpg)<br>**Landing** - read the sky both ways | ![Home: the doorway scene with the great planet and the stairs](docs/screenshots/home.jpg)<br>**Home** - the doorway to the live sky |
 | ![The sky now: a Vedic wheel with the planets and signs](docs/screenshots/home-sky-wheel.jpg)<br>**The sky now** - Vedic, Western or both | ![Birth chart: the form on the left, the zodiac wheel on the right](docs/screenshots/birth-chart.jpg)<br>**Birth chart** - the form on the left, the wheel on the right |
 | ![Journal, signed out: a drifting planet and streaming stars](docs/screenshots/journal.jpg)<br>**Journal** - sealed until you log in | ![Profile, signed out: the tapestry of stars](docs/screenshots/profile.jpg)<br>**Profile** - your saved sky |
-| ![Forgot password page](docs/screenshots/forgot-password.jpg)<br>**Forgot password** - a reset link by email | |
 
 ---
 
