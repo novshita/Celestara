@@ -10,6 +10,17 @@ The experience is designed to feel like entering a living celestial observatory:
 
 ---
 
+## 🖼️ Screenshots
+
+| | |
+|---|---|
+| ![Landing page: planets, the zodiac wheel and the natal-chart sample](docs/screenshots/landing.jpg)<br>**Landing** - read the sky both ways | ![Home: the doorway scene with the great planet and the stairs](docs/screenshots/home.jpg)<br>**Home** - the doorway to the live sky |
+| ![The sky now: a Vedic wheel with the planets and signs](docs/screenshots/home-sky-wheel.jpg)<br>**The sky now** - Vedic, Western or both | ![Birth chart: the form on the left, the zodiac wheel on the right](docs/screenshots/birth-chart.jpg)<br>**Birth chart** - the form on the left, the wheel on the right |
+| ![Journal, signed out: a drifting planet and streaming stars](docs/screenshots/journal.jpg)<br>**Journal** - sealed until you log in | ![Profile, signed out: the tapestry of stars](docs/screenshots/profile.jpg)<br>**Profile** - your saved sky |
+| ![Forgot password page](docs/screenshots/forgot-password.jpg)<br>**Forgot password** - a reset link by email | |
+
+---
+
 ## 🚧 Project Status
 
 **Backend calculation and AI layers both underway.** The deterministic astrology engine came first, in line with the priority order below — calculation accuracy before everything else. The AI Guide answers grounded in the calculated chart, curated knowledge and - for logged-in users - their saved conversations and chosen memories.
